@@ -58,6 +58,15 @@
                     "description": "Make UCSC liftOver chains (<target>To<Query>.over.chain.gz) for every pair.",
                     "help_text": "The chains of the syntenic net, made with netChainSubset and chainStitchId as in UCSC doBlastzChainNet.pl. Use `--liftover false` to skip them.",
                     "fa_icon": "fas fa-exchange-alt"
+                },
+                "lastal_chunks": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1,
+                    "maximum": 9999,
+                    "description": "Split each query genome into this many chunks of whole sequences and align them in parallel, one lastal thread each.",
+                    "help_text": "The query is cut between sequences, never inside one, into runs of consecutive sequences of about equal total length (fewer chunks if a sequence is longer than the genome length divided by the number of chunks). Each chunk is aligned with `lastal -P 1` and the chunk MAF files are joined in order, which gives the same MAF, byte for byte, as one lastal run on the whole query, so all downstream outputs stay reproducible. `1` (default) runs one lastal per pair. See the usage docs for memory per chunk.",
+                    "fa_icon": "fas fa-cut"
                 }
             }
         },

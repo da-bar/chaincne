@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: chunk_mergemaf
+description: Join the lastal MAF files of a query's chunks into the MAF of the whole query, with its LAST alignment statistics
+keywords:
+  - maf
+  - merge
+  - chunk
+  - lastal
+tools:
+  - last:
+      description: |
+        The chunk MAF files are joined in chunk order: the header of the first chunk, the alignment blocks
+        of every chunk, and one '# Query sequences=... normal letters=...' line with the sums. For chunks
+        made by chunk/query and aligned with one thread, the result is byte-identical to the MAF of a
+        single-threaded lastal run on the whole query. maf-convert (LAST) makes the statistics table, with
+        the code of the nf-core last/lastal module.
+      homepage: https://gitlab.com/mcfrith/last
+      documentation: https://gitlab.com/mcfrith/last/-/tree/main/doc
+      licence: ["GPL v3-or-later"]
+      identifier: biotools:last
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test' ]
+    - mafs:
+        type: file
+        description: Gzipped MAF files of the chunks, named *.chunk<NNNN>.maf.gz
+        pattern: "*.chunk[0-9][0-9][0-9][0-9].maf.gz"
+        ontologies:
+          - edam: http://edamontology.org/format_3008 # MAF
+output:
+  maf:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*.maf.gz":
+          type: file
+          description: Gzipped MAF of the whole query
+          pattern: "*.maf.gz"
+          ontologies:
+            - edam: http://edamontology.org/format_3008 # MAF
+            - edam: http://edamontology.org/format_3989 # GZIP format
+  multiqc:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*.tsv":
+          type: file
+          description: Alignment statistics, as made by the nf-core last/lastal module
+          pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
+  versions_last:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - last:
+          type: string
+          description: The name of the tool
+      - "lastal --version | sed 's/lastal //'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - last:
+          type: string
+          description: The name of the tool
+      - "lastal --version | sed 's/lastal //'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@da-bar"
+maintainers:
+  - "@da-bar"

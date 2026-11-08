@@ -20,6 +20,11 @@ Shared by all platforms:
   the target) and `seub_small` (3 _S. eubayanus_ chromosomes, the query).
 - `yeast_small/small.maf.gz`, `small.psl`: the v1.0.0 alignment of `scer_small` and `seub_small` (`lastdb -c`,
   `lastal`, `maf-convert psl`).
+- `yeast_small/chunks/scer_small_seub_small.chunk000{1,2,3}.maf.gz`: the three `seub_small` sequences, each aligned
+  on its own with the v1.0.0 command line (`lastdb -c scer_small scer_small.fa`; for each sequence,
+  `lastal -P 1 -a 600 -b 150 -e 3000 -p assets/matrices/near.lastal.mat -s 2 -f 1 scer_small <sequence>.fa | gzip --no-name`).
+  Joined in order they are `small.maf.gz`, byte for byte (after decompression); the `chunk/mergemaf` module test
+  checks this. MAF files are the same on every platform.
 
 One folder per platform, `<platform>` being `darwin-arm64` or `linux-x86_64`:
 

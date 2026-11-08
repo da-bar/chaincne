@@ -1,13 +1,18 @@
 //
 // Align each query genome to its target genome with LAST and convert the alignments to PSL. A pair with an
 // alignment in the samplesheet (column alignment: MAF or PSL, optionally gzipped) skips LAST: its alignment
-// is checked against the pair's genomes, and a MAF is converted to PSL.
+// is checked against the pair's genomes, and a MAF is converted to PSL. With lastal_chunks > 1, each query
+// is split into chunks of whole, consecutive sequences that are aligned in parallel, one thread each, and
+// the chunk MAF files are joined into the MAF that a single lastal run on the whole query writes.
 //
 
-include { LAST_LASTDB     } from '../../../modules/nf-core/last/lastdb'
-include { LAST_LASTAL     } from '../../../modules/nf-core/last/lastal'
-include { LAST_MAFCONVERT } from '../../../modules/nf-core/last/mafconvert'
-include { CHECK_ALIGNMENT } from '../../../modules/local/check/alignment'
+include { LAST_LASTDB                     } from '../../../modules/nf-core/last/lastdb'
+include { LAST_LASTAL                     } from '../../../modules/nf-core/last/lastal'
+include { LAST_LASTAL as LAST_LASTAL_CHUNK } from '../../../modules/nf-core/last/lastal'
+include { LAST_MAFCONVERT                 } from '../../../modules/nf-core/last/mafconvert'
+include { CHECK_ALIGNMENT                 } from '../../../modules/local/check/alignment'
+include { CHUNK_QUERY                     } from '../../../modules/local/chunk/query'
+include { CHUNK_MERGEMAF                  } from '../../../modules/local/chunk/mergemaf'
 
 workflow PAIRWISE_ALIGN {
 
@@ -15,6 +20,7 @@ workflow PAIRWISE_ALIGN {
     ch_samplesheet   // channel: [ val(meta), path(target_fasta), path(query_fasta), path(alignment) ], alignment = [] if not given; meta.alignment_format = 'maf' or 'psl' if given
     ch_lastal_matrix // channel: [ val(meta), path(lastal_matrix) ], the preset's scoring matrix for lastal -p
     ch_sizes         // channel: [ val(meta), path(target_sizes), path(query_sizes) ], the sizes files of each pair's genomes
+    lastal_chunks    // integer: number of query chunks aligned in parallel; 1 = one lastal per pair
 
     main:
 
@@ -42,7 +48,7 @@ workflow PAIRWISE_ALIGN {
 
     //
     // LAST_LASTAL takes the query and the index as two separate inputs. Build one combined channel per
-    // pair and split it with multiMap so that the two inputs stay in lockstep.
+    // pair (or per query chunk) and split it with multiMap so that the two inputs stay in lockstep.
     // The target name is unique per FASTA file (checked in PIPELINE_INITIALISATION).
     //
     def ch_index = LAST_LASTDB.out.index
@@ -52,12 +58,60 @@ workflow PAIRWISE_ALIGN {
         .join(ch_lastal_matrix, failOnDuplicate: true)
         .map { meta, _target, query, matrix -> [ [ meta.target_name, lastdbArgs(meta.preset) ], meta, query, matrix ] }
         .combine(ch_index, by: 0)
-        .multiMap { _key, meta, query, matrix, index ->
-            query: [ meta, query, matrix ]
-            index: index
-        }
+        .map { _key, meta, query, matrix, index -> [ meta, query, matrix, index ] }
 
-    LAST_LASTAL ( ch_lastal_in.query, ch_lastal_in.index )
+    def ch_maf   = channel.empty()
+    def ch_stats = channel.empty()
+
+    if (lastal_chunks > 1) {
+        //
+        // Split each query into chunks of whole, consecutive sequences (CHUNK_QUERY), align every chunk with
+        // one thread (LAST_LASTAL_CHUNK) and join the chunk MAF files in chunk order (CHUNK_MERGEMAF). lastal
+        // aligns each query sequence on its own and, with one thread, writes them in query order, so the
+        // joined MAF is byte-identical to the MAF of one lastal run on the whole query.
+        //
+        CHUNK_QUERY (
+            ch_lastal_in.map { meta, query, _matrix, _index -> [ meta, query ] },
+            lastal_chunks
+        )
+
+        def ch_chunks = CHUNK_QUERY.out.chunks
+            .join(ch_lastal_in.map { meta, _query, matrix, index -> [ meta, matrix, index ] }, failOnDuplicate: true, failOnMismatch: true)
+            .flatMap { meta, chunks, matrix, index ->
+                def files = (chunks instanceof List ? chunks : [ chunks ]).sort { chunk -> chunk.name }
+                (0..<files.size()).collect { i -> [ meta + [ chunk: i + 1, n_chunks: files.size() ], files[i], matrix, index ] }
+            }
+            .multiMap { meta, chunk, matrix, index ->
+                query: [ meta, chunk, matrix ]
+                index: index
+            }
+
+        LAST_LASTAL_CHUNK ( ch_chunks.query, ch_chunks.index )
+
+        CHUNK_MERGEMAF (
+            LAST_LASTAL_CHUNK.out.maf
+                .map { meta, maf ->
+                    def pair_meta = meta.findAll { key, _value -> !(key in [ 'chunk', 'n_chunks' ]) }
+                    [ groupKey(pair_meta, meta.n_chunks), meta.chunk, maf ]
+                }
+                .groupTuple()
+                .map { key, chunk_numbers, mafs ->
+                    [ key.getGroupTarget(), [ chunk_numbers, mafs ].transpose().sort { item -> item[0] }.collect { item -> item[1] } ]
+                }
+        )
+        ch_maf   = CHUNK_MERGEMAF.out.maf
+        ch_stats = CHUNK_MERGEMAF.out.multiqc
+    } else {
+        def ch_single = ch_lastal_in
+            .multiMap { meta, query, matrix, index ->
+                query: [ meta, query, matrix ]
+                index: index
+            }
+
+        LAST_LASTAL ( ch_single.query, ch_single.index )
+        ch_maf   = LAST_LASTAL.out.maf
+        ch_stats = LAST_LASTAL.out.multiqc
+    }
 
     //
     // Alignment inputs: check that their target and query sequences are those of the pair's genomes
@@ -79,15 +133,15 @@ workflow PAIRWISE_ALIGN {
     // chaining as it is.
     //
     LAST_MAFCONVERT (
-        LAST_LASTAL.out.maf
+        ch_maf
             .mix(ch_checked.maf)
             .map { meta, maf -> [ meta, maf, 'psl' ] },
         [ [:], [], [], [], [], [] ]
     )
 
     emit:
-    maf   = LAST_LASTAL.out.maf                                // channel: [ val(meta), path(maf.gz) ], pairs aligned with LAST
-    stats = LAST_LASTAL.out.multiqc                            // channel: [ val(meta), path(tsv) ], pairs aligned with LAST
+    maf   = ch_maf                                             // channel: [ val(meta), path(maf.gz) ], pairs aligned with LAST
+    stats = ch_stats                                           // channel: [ val(meta), path(tsv) ], pairs aligned with LAST
     psl   = LAST_MAFCONVERT.out.alignment.mix(ch_checked.psl)  // channel: [ val(meta), path(psl) ], every pair
 }
 

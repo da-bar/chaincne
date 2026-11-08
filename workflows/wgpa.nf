@@ -24,6 +24,7 @@ workflow WGPA {
                    //          alignment = [] unless the samplesheet gives one; then meta also has alignment_format ('maf' or 'psl')
     outdir         //  string: output directory
     liftover       // boolean: make liftOver chains
+    lastal_chunks  // integer: number of query chunks aligned in parallel (1 = one lastal per pair)
 
     main:
 
@@ -56,7 +57,8 @@ workflow WGPA {
     PAIRWISE_ALIGN (
         ch_samplesheet,
         ch_matrices.map { meta, lastal_matrix, _axtchain_matrix -> [ meta, lastal_matrix ] },
-        PREPARE_GENOMES.out.genomes.map { meta, _target_twobit, target_sizes, _query_twobit, query_sizes -> [ meta, target_sizes, query_sizes ] }
+        PREPARE_GENOMES.out.genomes.map { meta, _target_twobit, target_sizes, _query_twobit, query_sizes -> [ meta, target_sizes, query_sizes ] },
+        lastal_chunks
     )
 
     //

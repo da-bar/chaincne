@@ -1,0 +1,178 @@
+{
+    "-profile test --lastal_chunks 100": {
+        "content": [
+            {
+                "CHUNK_MERGEMAF": {
+                    "last": 1652
+                },
+                "CHUNK_QUERY": {
+                    "gawk": "5.3.1"
+                },
+                "LAST_LASTAL_CHUNK": {
+                    "last": 1652
+                },
+                "LAST_LASTDB": {
+                    "last": 1652
+                },
+                "LAST_MAFCONVERT": {
+                    "last": 1652
+                },
+                "UCSC_AXTCHAIN": {
+                    "ucsc": 482
+                },
+                "UCSC_AXTSORT": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINMERGESORT": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINNET": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINPRENET": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINSTITCHID": {
+                    "ucsc": 482
+                },
+                "UCSC_FATOTWOBIT": {
+                    "ucsc": 482
+                },
+                "UCSC_NETCHAINSUBSET": {
+                    "ucsc": 482
+                },
+                "UCSC_NETSYNTENIC": {
+                    "ucsc": 482
+                },
+                "UCSC_NETTOAXT": {
+                    "ucsc": 482
+                },
+                "UCSC_TWOBITINFO": {
+                    "ucsc": 482
+                },
+                "Workflow": {
+                    "da-bar/wgpa": "v2.0.0dev"
+                }
+            },
+            [
+                "S_cerevisiae_vs_S_eubayanus",
+                "S_cerevisiae_vs_S_eubayanus/alignment",
+                "S_cerevisiae_vs_S_eubayanus/alignment/S_cerevisiae_S_eubayanus.maf.gz",
+                "S_cerevisiae_vs_S_eubayanus/alignment/S_cerevisiae_S_eubayanus.psl.gz",
+                "S_cerevisiae_vs_S_eubayanus/alignment/S_cerevisiae_S_eubayanus.tsv",
+                "S_cerevisiae_vs_S_eubayanus/axt",
+                "S_cerevisiae_vs_S_eubayanus/axt/S_cerevisiae_S_eubayanus.net.axt.gz",
+                "S_cerevisiae_vs_S_eubayanus/chains",
+                "S_cerevisiae_vs_S_eubayanus/chains/S_cerevisiae_S_eubayanus.all.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/chains/S_cerevisiae_S_eubayanus.all.pre.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/chains/S_cerevisiae_S_eubayanus.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/liftover",
+                "S_cerevisiae_vs_S_eubayanus/liftover/S_cerevisiaeToS_eubayanus.over.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/nets",
+                "S_cerevisiae_vs_S_eubayanus/nets/S_cerevisiae_S_eubayanus.noClass.net.gz",
+                "S_cerevisiae_vs_S_eubayanus/nets/S_cerevisiae_S_eubayanus.query.net.gz",
+                "S_cerevisiae_vs_S_eubayanus/nets/S_cerevisiae_S_eubayanus.target.net.gz",
+                "genomes",
+                "genomes/S_cerevisiae.2bit",
+                "genomes/S_cerevisiae.sizes",
+                "genomes/S_eubayanus.2bit",
+                "genomes/S_eubayanus.sizes",
+                "pipeline_info",
+                "pipeline_info/wgpa_software_versions.yml"
+            ]
+        ],
+        "timestamp": "2026-11-08T20:55:12.855465",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "-profile test --lastal_chunks 4": {
+        "content": [
+            {
+                "CHUNK_MERGEMAF": {
+                    "last": 1652
+                },
+                "CHUNK_QUERY": {
+                    "gawk": "5.3.1"
+                },
+                "LAST_LASTAL_CHUNK": {
+                    "last": 1652
+                },
+                "LAST_LASTDB": {
+                    "last": 1652
+                },
+                "LAST_MAFCONVERT": {
+                    "last": 1652
+                },
+                "UCSC_AXTCHAIN": {
+                    "ucsc": 482
+                },
+                "UCSC_AXTSORT": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINMERGESORT": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINNET": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINPRENET": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINSTITCHID": {
+                    "ucsc": 482
+                },
+                "UCSC_FATOTWOBIT": {
+                    "ucsc": 482
+                },
+                "UCSC_NETCHAINSUBSET": {
+                    "ucsc": 482
+                },
+                "UCSC_NETSYNTENIC": {
+                    "ucsc": 482
+                },
+                "UCSC_NETTOAXT": {
+                    "ucsc": 482
+                },
+                "UCSC_TWOBITINFO": {
+                    "ucsc": 482
+                },
+                "Workflow": {
+                    "da-bar/wgpa": "v2.0.0dev"
+                }
+            },
+            [
+                "S_cerevisiae_vs_S_eubayanus",
+                "S_cerevisiae_vs_S_eubayanus/alignment",
+                "S_cerevisiae_vs_S_eubayanus/alignment/S_cerevisiae_S_eubayanus.maf.gz",
+                "S_cerevisiae_vs_S_eubayanus/alignment/S_cerevisiae_S_eubayanus.psl.gz",
+                "S_cerevisiae_vs_S_eubayanus/alignment/S_cerevisiae_S_eubayanus.tsv",
+                "S_cerevisiae_vs_S_eubayanus/axt",
+                "S_cerevisiae_vs_S_eubayanus/axt/S_cerevisiae_S_eubayanus.net.axt.gz",
+                "S_cerevisiae_vs_S_eubayanus/chains",
+                "S_cerevisiae_vs_S_eubayanus/chains/S_cerevisiae_S_eubayanus.all.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/chains/S_cerevisiae_S_eubayanus.all.pre.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/chains/S_cerevisiae_S_eubayanus.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/liftover",
+                "S_cerevisiae_vs_S_eubayanus/liftover/S_cerevisiaeToS_eubayanus.over.chain.gz",
+                "S_cerevisiae_vs_S_eubayanus/nets",
+                "S_cerevisiae_vs_S_eubayanus/nets/S_cerevisiae_S_eubayanus.noClass.net.gz",
+                "S_cerevisiae_vs_S_eubayanus/nets/S_cerevisiae_S_eubayanus.query.net.gz",
+                "S_cerevisiae_vs_S_eubayanus/nets/S_cerevisiae_S_eubayanus.target.net.gz",
+                "genomes",
+                "genomes/S_cerevisiae.2bit",
+                "genomes/S_cerevisiae.sizes",
+                "genomes/S_eubayanus.2bit",
+                "genomes/S_eubayanus.sizes",
+                "pipeline_info",
+                "pipeline_info/wgpa_software_versions.yml"
+            ]
+        ],
+        "timestamp": "2026-11-08T20:54:52.342339",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

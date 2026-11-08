@@ -1,0 +1,139 @@
+{
+    "seub_small - 2 chunks": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "test.chunk0001.fa:md5,3d53065b9e2005670bff70b5bd5293d0",
+                            "test.chunk0002.fa:md5,57614d6f83143539b1587ea638a3f96b"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        "CHUNK_QUERY",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ],
+                "chunks": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "test.chunk0001.fa:md5,3d53065b9e2005670bff70b5bd5293d0",
+                            "test.chunk0002.fa:md5,57614d6f83143539b1587ea638a3f96b"
+                        ]
+                    ]
+                ],
+                "versions_gawk": [
+                    [
+                        "CHUNK_QUERY",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-08T20:51:43.853361",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "seub_small - more chunks than sequences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "test.chunk0001.fa:md5,975e18cd8275427848a544790eca21da",
+                            "test.chunk0002.fa:md5,724fff48828e5981c832db3400175f7a",
+                            "test.chunk0003.fa:md5,57614d6f83143539b1587ea638a3f96b"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        "CHUNK_QUERY",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ],
+                "chunks": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "test.chunk0001.fa:md5,975e18cd8275427848a544790eca21da",
+                            "test.chunk0002.fa:md5,724fff48828e5981c832db3400175f7a",
+                            "test.chunk0003.fa:md5,57614d6f83143539b1587ea638a3f96b"
+                        ]
+                    ]
+                ],
+                "versions_gawk": [
+                    [
+                        "CHUNK_QUERY",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-08T20:51:51.694729",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "seub_small - 2 chunks - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.chunk0001.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CHUNK_QUERY",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ],
+                "chunks": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.chunk0001.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_gawk": [
+                    [
+                        "CHUNK_QUERY",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-08T20:51:59.543493",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

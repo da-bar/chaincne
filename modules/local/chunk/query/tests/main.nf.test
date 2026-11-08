@@ -1,0 +1,93 @@
+nextflow_process {
+
+    name "Test Process CHUNK_QUERY"
+    script "../main.nf"
+    process "CHUNK_QUERY"
+
+    tag "modules"
+    tag "modules_local"
+    tag "chunk"
+    tag "chunk/query"
+
+    // Fixture: tests/data/yeast_small/seub_small.fa, three sequences of 175,444, 1,274,804 and 305,615 bp (1,755,863 bp).
+    // The chunks, read in chunk order, must give back the input file byte for byte.
+
+    test("seub_small - 2 chunks") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file("${projectDir}/tests/data/yeast_small/seub_small.fa", checkIfExists: true)
+                ]
+                input[1] = 2
+                """
+            }
+        }
+
+        then {
+            def chunks = process.out.chunks[0][1]
+            def joined = chunks.collect { f -> new File(f.toString()).bytes }.inject(new ByteArrayOutputStream()) { out, b -> out.write(b); out }.toByteArray()
+            assertAll(
+                { assert process.success },
+                // Chromosome I starts at 0 and chromosome II at 175,444, both in the first half of 1,755,863 bp: chunk 1;
+                // chromosome III starts at 1,450,248, in the second half: chunk 2
+                { assert chunks.collect { f -> new File(f.toString()).name } == [ 'test.chunk0001.fa', 'test.chunk0002.fa' ] },
+                { assert joined.md5() == path("${projectDir}/tests/data/yeast_small/seub_small.fa").md5 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("seub_small - more chunks than sequences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file("${projectDir}/tests/data/yeast_small/seub_small.fa", checkIfExists: true)
+                ]
+                input[1] = 100
+                """
+            }
+        }
+
+        then {
+            def chunks = process.out.chunks[0][1]
+            def joined = chunks.collect { f -> new File(f.toString()).bytes }.inject(new ByteArrayOutputStream()) { out, b -> out.write(b); out }.toByteArray()
+            assertAll(
+                { assert process.success },
+                // One sequence per chunk, numbered consecutively
+                { assert chunks.collect { f -> new File(f.toString()).name } == [ 'test.chunk0001.fa', 'test.chunk0002.fa', 'test.chunk0003.fa' ] },
+                { assert joined.md5() == path("${projectDir}/tests/data/yeast_small/seub_small.fa").md5 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("seub_small - 2 chunks - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file("${projectDir}/tests/data/yeast_small/seub_small.fa", checkIfExists: true)
+                ]
+                input[1] = 2
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

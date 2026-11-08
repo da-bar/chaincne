@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: chunk_query
+description: Split a query FASTA into runs of whole, consecutive sequences of about equal total length, for parallel single-threaded lastal
+keywords:
+  - fasta
+  - split
+  - chunk
+  - lastal
+tools:
+  - gawk:
+      description: |
+        GNU awk. The query is cut between sequences, never inside one, and each chunk holds consecutive
+        sequences of the FASTA file, so the chunk MAF files joined in chunk order (chunk/mergemaf) are the
+        MAF of a single-threaded lastal run on the whole query.
+      homepage: https://www.gnu.org/software/gawk/
+      documentation: https://www.gnu.org/software/gawk/manual/
+      licence: ["GPL v3"]
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test' ]
+    - fasta:
+        type: file
+        description: Query FASTA file, optionally gzipped
+        pattern: "*.{fa,fasta,fna,fa.gz,fasta.gz,fna.gz}"
+        ontologies:
+          - edam: http://edamontology.org/format_1929 # FASTA
+  - n_chunks:
+      type: integer
+      description: Number of chunks (1 to 9999); fewer are made when a sequence is longer than the total length divided by n_chunks
+output:
+  chunks:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*.chunk[0-9][0-9][0-9][0-9].fa":
+          type: file
+          description: The chunks, <prefix>.chunk<NNNN>.fa, numbered from 0001 in FASTA order
+          pattern: "*.chunk[0-9][0-9][0-9][0-9].fa"
+          ontologies:
+            - edam: http://edamontology.org/format_1929 # FASTA
+  versions_gawk:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - gawk:
+          type: string
+          description: The name of the tool
+      - "awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - gawk:
+          type: string
+          description: The name of the tool
+      - "awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@da-bar"
+maintainers:
+  - "@da-bar"

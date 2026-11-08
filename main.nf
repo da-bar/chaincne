@@ -40,6 +40,7 @@ workflow DABAR_WGPA {
         params.outdir,
         // With the strict syntax parser a CLI value such as '--liftover false' arrives as the string 'false'
         params.liftover.toString().toBoolean(),
+        params.lastal_chunks.toString().toInteger(),
     )
 }
 /*

@@ -124,7 +124,30 @@ The nf-core LAST_LASTAL module runs `lastal -P <task.cpus>`. The pipeline sets `
 
 `lastdb` also runs with one thread (`cpus = 1` for LAST_LASTDB), as in v1.0.0. Indexes made with more threads have a different `.suf` file. On the yeast pair, indexes made with 1, 2, 4 and 8 threads gave byte-identical MAF files, but this has not been checked on whole vertebrate genomes, and indexing takes much less time than the alignment.
 
-If lastal is too slow for large genomes, you can raise its threads in a custom config, at the cost of reproducibility. The pipeline then prints a warning for each pair:
+### Parallel alignment without losing reproducibility: `--lastal_chunks`
+
+For large genomes, split each query into chunks and align them in parallel instead:
+
+```bash
+nextflow run da-bar/wgpa --input samplesheet.csv --outdir results --lastal_chunks 64
+```
+
+The query is cut between sequences, never inside one, into runs of consecutive sequences of about equal total length (local module `chunk/query`). Each chunk is aligned with one thread (`LAST_LASTAL_CHUNK`, the nf-core LAST_LASTAL module with the same options), and the chunk MAF files are joined in chunk order (local module `chunk/mergemaf`): the header of the first chunk, the alignment blocks of every chunk, and one `# Query sequences=` line with the sums. Because lastal aligns each query sequence on its own and, with one thread, writes them in query order, the joined MAF is the MAF of one single-threaded lastal run on the whole query, byte for byte, and so are all downstream outputs. The pipeline tests check this on the yeast test pair with 4 and with 100 chunks (`tests/lastal_chunks.nf.test`) against the v1.0.0 checksums and the outputs of the unchunked run.
+
+- The number of chunks is an upper limit. A sequence longer than the genome length divided by the number of chunks makes fewer chunks, so for a genome assembled into chromosomes the useful maximum is about the genome length divided by the length of the largest chromosome, and the slowest chunk is the largest chromosome.
+- Each chunk task maps the whole target index. `conf/base.config` requests 36 GB per chunk, as for LAST_LASTAL. The index files are memory-mapped, so on a single machine that runs many chunks at once the lastal processes share the index pages, and you can lower the request in a custom config to fit more chunks on the machine. For scale: with a 1.46 Gb target (common carp; an 8 GB index), a single-threaded lastal on one 35 Mb query chromosome peaked at 7.9 GB resident memory, index pages included (Linux x86_64, LAST 1652).
+
+  ```groovy title="lastal_chunks.config"
+  process {
+      withName: 'LAST_LASTAL_CHUNK' {
+          memory = { 10.GB * task.attempt }
+      }
+  }
+  ```
+
+- The chunk FASTA and MAF files are intermediate and not published; the joined MAF and the LAST statistics are published under the same names as without chunks.
+
+If lastal is too slow for large genomes and `--lastal_chunks` is not an option, you can raise its threads in a custom config, at the cost of reproducibility. The pipeline then prints a warning for each pair:
 
 ```groovy title="lastal_threads.config"
 process {

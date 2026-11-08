@@ -1,0 +1,116 @@
+{
+    "yeast_small - 3 chunks - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.maf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CHUNK_MERGEMAF",
+                        "last",
+                        "1652"
+                    ]
+                ],
+                "maf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.maf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "multiqc": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_last": [
+                    [
+                        "CHUNK_MERGEMAF",
+                        "last",
+                        "1652"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-08T20:42:12.862078",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "yeast_small - 3 chunks": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.maf.gz:md5,d8c42bf0686b17ee9c40d84d6d9d9f11"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,96febd258d76d4ccbb1fb0375a04fe9b"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CHUNK_MERGEMAF",
+                        "last",
+                        "1652"
+                    ]
+                ],
+                "maf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.maf.gz:md5,d8c42bf0686b17ee9c40d84d6d9d9f11"
+                    ]
+                ],
+                "multiqc": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,96febd258d76d4ccbb1fb0375a04fe9b"
+                    ]
+                ],
+                "versions_last": [
+                    [
+                        "CHUNK_MERGEMAF",
+                        "last",
+                        "1652"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-08T20:41:57.080559",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

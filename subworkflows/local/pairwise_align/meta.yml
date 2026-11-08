@@ -6,6 +6,9 @@ description: |
   distinct (target FASTA, lastdb arguments) of the pairs aligned with LAST. A pair with an alignment
   input (samplesheet column alignment, MAF or PSL) skips LAST: its sequence names and lengths are
   checked against the pair's sizes files (check/alignment), and a MAF is converted to PSL.
+  With lastal_chunks > 1, each query is split into chunks of whole, consecutive sequences
+  (chunk/query) that are aligned in parallel with one lastal thread each, and the chunk MAF
+  files are joined in order (chunk/mergemaf) into the MAF of a single lastal run.
 keywords:
   - alignment
   - whole-genome alignment
@@ -17,6 +20,8 @@ components:
   - last/lastal
   - last/mafconvert
   - check/alignment
+  - chunk/query
+  - chunk/mergemaf
 input:
   - ch_samplesheet:
       type: file
@@ -38,6 +43,10 @@ input:
         The sizes files of each pair's target and query genomes, for checking alignment inputs
         Structure: [ val(meta), path(target_sizes), path(query_sizes) ]
       pattern: "*.sizes"
+  - lastal_chunks:
+      type: integer
+      description: |
+        Number of query chunks aligned in parallel (an upper limit); 1 = one lastal run per pair
 output:
   - maf:
       type: file
@@ -48,7 +57,7 @@ output:
   - stats:
       type: file
       description: |
-        Alignment statistics from LAST_LASTAL, for each pair aligned with LAST
+        Alignment statistics from LAST_LASTAL (or CHUNK_MERGEMAF with lastal_chunks > 1), for each pair aligned with LAST
         Structure: [ val(meta), path(tsv) ]
       pattern: "*.tsv"
   - psl:
