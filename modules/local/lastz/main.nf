@@ -54,14 +54,25 @@ END_TARGET_SEQS
         fi
     }
 
+    # Up to task.cpus runs at a time: with that many running, wait for the oldest. 'wait <pid>' works in every bash
+    # ('wait -n' needs bash 4.3; /bin/bash on macOS is 3.2). A failed run stops the script (set -e).
     mkdir lav
     n=0
+    pids=""
     while IFS=\$'\\t' read -r t q; do
         n=\$((n + 1))
         run_lastz "\$(printf '%09d' "\$n")" "\$t" "\$q" &
-        while [ "\$(jobs -rp | wc -l)" -ge ${task.cpus} ]; do wait -n; done
+        pids="\$pids \$!"
+        set -- \$pids
+        if [ "\$#" -ge ${task.cpus} ]; then
+            wait "\$1"
+            shift
+            pids="\$*"
+        fi
     done < pairs.tsv
-    while [ "\$(jobs -rp | wc -l)" -gt 0 ]; do wait -n; done
+    for pid in \$pids; do
+        wait "\$pid"
+    done
 
     # Every run must have finished its LAV
     for i in \$(seq 1 "\$n"); do
