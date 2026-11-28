@@ -25,6 +25,7 @@ For each genome pair, the pipeline runs these steps:
    - MUMmer4: `nucmer` aligns the query to the target (delta output), and the pipeline converts the delta file to PSL.
 
    A pair can instead start from an existing alignment (samplesheet column `alignment`, a MAF or PSL file, e.g. the many-to-many MAF of [nf-core/pairgenomealign](https://nf-co.re/pairgenomealign)): it skips `lastdb` and `lastal`, its sequence names and lengths are checked against the pair's genomes, and a MAF is converted to PSL.
+
 3. Chaining and netting: `axtChain` (preset options and score scheme), `chainMergeSort`, `chainPreNet`, `chainNet`, and `netSyntenic` on the target net.
 4. Net alignments: `netToAxt` on the syntenic net and the pre-net chains, then `axtSort`.
 5. liftOver chains (`--liftover`, on by default): `netChainSubset` and `chainStitchId` on the syntenic net and all chains, as in UCSC `doBlastzChainNet.pl`.
@@ -50,7 +51,7 @@ scer_vs_spar,/path/to/S_cerevisiae.fa,/path/to/S_paradoxus.fa.gz,
 | `target`    | Target (reference) genome FASTA: `.fa`, `.fasta` or `.fna`, optionally gzipped (`.gz`).                                                                                                                       |
 | `query`     | Query genome FASTA, same formats as `target`.                                                                                                                                                                 |
 | `preset`    | Optional: `near`, `medium` or `far` (see [Presets](#presets)). An empty value uses `--preset` (default `near`).                                                                                               |
-| `aligner`   | Optional: `last`, `lastz` or `mummer` (see [Aligners](#aligners)). An empty value uses `--aligner` (default `last`). Leave it empty for a pair with an `alignment`.                                          |
+| `aligner`   | Optional: `last`, `lastz` or `mummer` (see [Aligners](#aligners)). An empty value uses `--aligner` (default `last`). Leave it empty for a pair with an `alignment`.                                           |
 | `alignment` | Optional: an existing alignment of the query to the target, MAF or PSL, optionally gzipped. The pair then skips LAST (see [usage](docs/usage.md#starting-from-an-existing-alignment-nf-corepairgenomealign)). |
 
 A genome can be used in any number of pairs, and as the target of one pair and the query of another; its 2bit, sizes and LAST index files are made only once. The output files are named after the FASTA file names without the extension, as in v1.0.0 (`<target>_<query>.*`), so two different FASTA files must not have the same name (compared ignoring case). A genome can also be aligned to itself; the pipeline then warns that the outputs contain the trivial self-alignment (see [usage](docs/usage.md#samplesheet-input)).
@@ -82,11 +83,11 @@ The presets are the `distance` settings of CNEr (`lastal()` and `axtChain()`). T
 
 For LASTZ pairs, the preset sets the options and matrix of CNEr `lastz()` (the BLASTZ-style options of UCSC's `RunLastzChain_sh.txt`), with the preset's axtChain matrix as the LASTZ matrix (`Q=`), as in CNEr:
 
-| Preset   | lastz options                                              |
-| -------- | ---------------------------------------------------------- |
-| `near`   | `C=0 E=150 H=0 K=4500 L=3000 M=254 O=600 T=2 Y=15000`      |
-| `medium` | `C=0 E=30 H=0 K=3000 L=3000 M=50 O=400 T=1 Y=9400`         |
-| `far`    | `C=0 E=30 H=2000 K=2200 L=6000 M=50 O=400 T=2 Y=3400`      |
+| Preset   | lastz options                                         |
+| -------- | ----------------------------------------------------- |
+| `near`   | `C=0 E=150 H=0 K=4500 L=3000 M=254 O=600 T=2 Y=15000` |
+| `medium` | `C=0 E=30 H=0 K=3000 L=3000 M=50 O=400 T=1 Y=9400`    |
+| `far`    | `C=0 E=30 H=2000 K=2200 L=6000 M=50 O=400 T=2 Y=3400` |
 
 MUMmer4 has no CNEr preset: `nucmer` runs with its default options for every preset, and the preset sets only the axtChain options and score scheme. Use `near` for closely related genomes and `far` for distant ones. For comparison, UCSC uses the near matrix for human-chimpanzee, HOXD70 (the BLASTZ default) for human-mouse and HOXD55 for more distant pairs such as human-chicken. `lastdb` always runs with `-c` (lowercase, soft-masked sequence is not used for initial matches). v1.0.0 always used `near`.
 
@@ -101,11 +102,11 @@ scer_seub_lastz,/path/to/S_cerevisiae.fa,/path/to/S_eubayanus.fa,near,lastz
 scer_seub_mummer,/path/to/S_cerevisiae.fa,/path/to/S_eubayanus.fa,near,mummer
 ```
 
-| Aligner  | Commands                                                                                                         | Published in `alignment/` |
-| -------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `last`   | `lastdb -c`, `lastal` (CNEr options and matrix), `maf-convert psl`; the v1.0.0 alignment                         | MAF, PSL, statistics      |
+| Aligner  | Commands                                                                                                                                                                    | Published in `alignment/` |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `last`   | `lastdb -c`, `lastal` (CNEr options and matrix), `maf-convert psl`; the v1.0.0 alignment                                                                                    | MAF, PSL, statistics      |
 | `lastz`  | `lastz` per (target sequence, query sequence), as CNEr `lastz()`: on the 2bit files, CNEr options and matrix, `--self --nomirror` for a sequence against itself; `lavToPsl` | PSL                       |
-| `mummer` | MUMmer4 `nucmer` (default options), then delta to PSL                                                             | delta, PSL                |
+| `mummer` | MUMmer4 `nucmer` (default options), then delta to PSL                                                                                                                       | delta, PSL                |
 
 LASTZ runs in one task per target chromosome (or group of small scaffolds, `--lastz_chunk_size`). LASTZ and MUMmer4 outputs do not depend on the number of tasks or cpus: the LASTZ runs are joined in a fixed order, and the PSL made from the `nucmer` delta file is sorted (only the delta file itself lists the alignments in a run-dependent order with more than one thread).
 
