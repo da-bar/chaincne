@@ -1,10 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "pairwise_align"
 description: |
-  Align each query genome to its target genome with LAST (lastdb -c, lastal with the CNEr preset
-  options and scoring matrix) and convert the MAF alignments to PSL. One LAST index is built per
-  distinct (target FASTA, lastdb arguments) of the pairs aligned with LAST. A pair with an alignment
-  input (samplesheet column alignment, MAF or PSL) skips LAST: its sequence names and lengths are
+  Align each query genome to its target genome with the pair's aligner and convert the alignments
+  to PSL. LAST (the default): lastdb -c, lastal with the CNEr preset options and scoring matrix, and
+  maf-convert psl; one LAST index is built per distinct (target FASTA, lastdb arguments) of the pairs
+  aligned with LAST. LASTZ (meta.aligner 'lastz'): one lastz per (target sequence, query sequence) on
+  the 2bit files with the CNEr options of the preset, in one task per chunk of target sequences
+  (lastz_chunk_size), joined in target order and converted with lavToPsl. MUMmer4 (meta.aligner
+  'mummer'): nucmer, and the delta file converted to PSL (convert/delta2psl). A pair with an alignment
+  input (samplesheet column alignment, MAF or PSL) is not aligned: its sequence names and lengths are
   checked against the pair's sizes files (check/alignment), and a MAF is converted to PSL.
   With lastal_chunks > 1, each query is split into chunks of whole, consecutive sequences
   (chunk/query) that are aligned in parallel with one lastal thread each, and the chunk MAF
@@ -13,6 +17,8 @@ keywords:
   - alignment
   - whole-genome alignment
   - last
+  - lastz
+  - mummer
   - maf
   - psl
 components:
@@ -22,6 +28,10 @@ components:
   - check/alignment
   - chunk/query
   - chunk/mergemaf
+  - lastz
+  - ucsc/lavtopsl
+  - mummer4/nucmer
+  - convert/delta2psl
 input:
   - ch_samplesheet:
       type: file
@@ -29,7 +39,8 @@ input:
         Channel with one item per genome pair
         Structure: [ val(meta), path(target_fasta), path(query_fasta), path(alignment) ]
         meta: [ id, preset, target_name, query_name ], plus alignment_format ('maf' or 'psl') for a pair
-        with an alignment input; alignment is [] for a pair aligned with LAST
+        with an alignment input, or aligner ('lastz' or 'mummer') for a pair aligned with LASTZ or MUMmer4;
+        alignment is [] for a pair that is aligned here
       pattern: "*.{fa,fasta,fna,maf,psl}{,.gz}"
   - ch_lastal_matrix:
       type: file
@@ -37,16 +48,27 @@ input:
         The scoring matrix of each pair's preset, for lastal -p
         Structure: [ val(meta), path(lastal_matrix) ]
       pattern: "*.lastal.mat"
-  - ch_sizes:
+  - ch_lastz_matrix:
       type: file
       description: |
-        The sizes files of each pair's target and query genomes, for checking alignment inputs
-        Structure: [ val(meta), path(target_sizes), path(query_sizes) ]
-      pattern: "*.sizes"
+        The scoring matrix of each pair's preset for lastz Q= (as in CNEr, the axtChain matrix)
+        Structure: [ val(meta), path(lastz_matrix) ]
+      pattern: "*.axtchain.mat"
+  - ch_genomes:
+      type: file
+      description: |
+        The 2bit and sizes files of each pair's target and query genomes: the 2bit files for LASTZ,
+        the sizes files for the LASTZ chunks and for checking alignment inputs
+        Structure: [ val(meta), path(target_2bit), path(target_sizes), path(query_2bit), path(query_sizes) ]
+      pattern: "*.{2bit,sizes}"
   - lastal_chunks:
       type: integer
       description: |
-        Number of query chunks aligned in parallel (an upper limit); 1 = one lastal run per pair
+        Number of query chunks aligned in parallel by LAST (an upper limit); 1 = one lastal run per pair
+  - lastz_chunk_size:
+      type: integer
+      description: |
+        Target bases per LASTZ task; a longer target sequence is a task of its own
 output:
   - maf:
       type: file
@@ -60,10 +82,17 @@ output:
         Alignment statistics from LAST_LASTAL (or CHUNK_MERGEMAF with lastal_chunks > 1), for each pair aligned with LAST
         Structure: [ val(meta), path(tsv) ]
       pattern: "*.tsv"
+  - delta:
+      type: file
+      description: |
+        Gzipped nucmer delta file of each pair aligned with MUMmer4
+        Structure: [ val(meta), path(delta.gz) ]
+      pattern: "*.delta.gz"
   - psl:
       type: file
       description: |
-        PSL alignment of each pair: gzipped output of maf-convert psl, or a PSL alignment input as given
+        PSL alignment of each pair: gzipped output of maf-convert psl, lavToPsl or the delta converter,
+        or a PSL alignment input as given
         Structure: [ val(meta), path(psl) ]
       pattern: "*.psl{,.gz}"
 authors:
