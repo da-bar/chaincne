@@ -248,9 +248,10 @@ nextflow_pipeline {
 
         then {
             def tasks = workflow.trace.tasks().collect { task -> task.name }
-            // The stderr of the failed task: the part of the Nextflow error report (stdout) between 'Command error:'
-            // and 'Work dir:' (the report also shows the command, which contains the message templates)
-            def report = workflow.stdout.dropWhile { line -> !line.contains('Command error:') }.takeWhile { line -> !line.contains('Work dir:') }.join('\n')
+            // The stderr of the failed task: the part of the Nextflow error report between 'Command error:' and
+            // 'Work dir:' (the report also shows the command, which contains the message templates). Nextflow 26.04
+            // prints the report on stdout, later versions (26.11.0-edge) on stderr: search both.
+            def report = (workflow.stdout + workflow.stderr).dropWhile { line -> !line.contains('Command error:') }.takeWhile { line -> !line.contains('Work dir:') }.join('\n')
             assertAll(
                 { assert workflow.failed },
                 { assert tasks.count { name -> name.contains(':CHECK_ALIGNMENT') } == 1 },
