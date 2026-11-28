@@ -48,11 +48,11 @@ nextflow_pipeline {
             assert workflow.success
             assertAll(
                 // One task of each aligner, each for its own pair
-                { assert tasks.findAll { name -> name.contains(':LAST_LASTAL') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:LAST_LASTAL (scer_seub_last)' ] },
-                { assert tasks.findAll { name -> name.contains(':LASTZ ') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:LASTZ (scer_seub_lastz 1/1)' ] },
-                { assert tasks.findAll { name -> name.contains(':UCSC_LAVTOPSL') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:UCSC_LAVTOPSL (scer_seub_lastz)' ] },
-                { assert tasks.findAll { name -> name.contains(':MUMMER4_NUCMER') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:MUMMER4_NUCMER (scer_seub_mummer)' ] },
-                { assert tasks.findAll { name -> name.contains(':CONVERT_DELTA2PSL') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:CONVERT_DELTA2PSL (scer_seub_mummer)' ] },
+                { assert tasks.findAll { name -> name.contains(':LAST_LASTAL') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:LAST_LASTAL (scer_seub_last)' ] },
+                { assert tasks.findAll { name -> name.contains(':LASTZ ') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:LASTZ (scer_seub_lastz 1/1)' ] },
+                { assert tasks.findAll { name -> name.contains(':UCSC_LAVTOPSL') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:UCSC_LAVTOPSL (scer_seub_lastz)' ] },
+                { assert tasks.findAll { name -> name.contains(':MUMMER4_NUCMER') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:MUMMER4_NUCMER (scer_seub_mummer)' ] },
+                { assert tasks.findAll { name -> name.contains(':CONVERT_DELTA2PSL') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:CONVERT_DELTA2PSL (scer_seub_mummer)' ] },
                 { assert tasks.count { name -> name.contains(':UCSC_AXTCHAIN') } == 3 },
                 // Published alignment files of each aligner
                 { assert new File("${params.outdir}/scer_seub_last/alignment").list().sort() == [ "${stem}.maf.gz", "${stem}.psl.gz", "${stem}.tsv" ].collect { name -> name.toString() } },
@@ -80,7 +80,7 @@ nextflow_pipeline {
                 } },
                 { assert snapshot(
                     // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                     // All stable path name, with a relative path
                     stable_path,
                     // All files with stable contents that do not depend on the platform (not the delta file)
@@ -117,8 +117,8 @@ nextflow_pipeline {
             assert workflow.success
             assertAll(
                 { assert tasks.findAll { name -> name.contains(':LASTZ ') }.sort() == [
-                    'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:LASTZ (scer_seub_lastz 1/2)',
-                    'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:LASTZ (scer_seub_lastz 2/2)',
+                    'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:LASTZ (scer_seub_lastz 1/2)',
+                    'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:LASTZ (scer_seub_lastz 2/2)',
                 ] },
                 { assert tasks.count { name -> name.contains(':UCSC_LAVTOPSL') } == 1 },
                 { assert gunzip_md5("${params.outdir}/scer_seub_lastz/alignment/scer_small_seub_small.psl.gz") == 'fedc6560c48275954cf8caab199b932a' }

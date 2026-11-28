@@ -5,7 +5,7 @@
 */
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
-include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_wgpa_pipeline'
+include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_chaincne_pipeline'
 include { PREPARE_GENOMES        } from '../subworkflows/local/prepare_genomes'
 include { PAIRWISE_ALIGN         } from '../subworkflows/local/pairwise_align'
 include { CHAIN_NET              } from '../subworkflows/local/chain_net'
@@ -17,7 +17,7 @@ include { LIFTOVER_CHAINS        } from '../subworkflows/local/liftover_chains'
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-workflow WGPA {
+workflow CHAINCNE {
 
     take:
     ch_samplesheet // channel: [ val(meta), path(target_fasta), path(query_fasta), path(alignment) ], meta = [ id, preset, target_name, query_name ]
@@ -112,7 +112,7 @@ workflow WGPA {
         .mix(topic_versions_string)
         .collectFile(
             storeDir: "${outdir}/pipeline_info",
-            name:  'wgpa_software_'  + 'versions.yml',
+            name:  'chaincne_software_'  + 'versions.yml',
             sort: true,
             newLine: true
         )

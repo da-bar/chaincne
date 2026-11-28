@@ -1,6 +1,6 @@
 {
-    "name": "da-bar/wgpa",
-    "homePage": "https://github.com/da-bar/wgpa",
+    "name": "da-bar/chaincne",
+    "homePage": "https://github.com/da-bar/chaincne",
     "repos": {
         "https://github.com/nf-core/modules.git": {
             "modules": {

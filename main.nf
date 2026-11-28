@@ -1,9 +1,9 @@
 #!/usr/bin/env nextflow
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    da-bar/wgpa
+    da-bar/chaincne
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Github : https://github.com/da-bar/wgpa
+    Github : https://github.com/da-bar/chaincne
 ----------------------------------------------------------------------------------------
 */
 
@@ -13,9 +13,9 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { WGPA  } from './workflows/wgpa'
-include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_wgpa_pipeline'
-include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_wgpa_pipeline'
+include { CHAINCNE  } from './workflows/chaincne'
+include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_chaincne_pipeline'
+include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_chaincne_pipeline'
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     NAMED WORKFLOWS FOR PIPELINE
@@ -25,7 +25,7 @@ include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_wgpa
 //
 // WORKFLOW: Run main analysis pipeline depending on type of input
 //
-workflow DABAR_WGPA {
+workflow DABAR_CHAINCNE {
 
     take:
     samplesheet // channel: [ val(meta), path(target_fasta), path(query_fasta), path(alignment) ], one item per genome pair (alignment = [] if not given)
@@ -35,7 +35,7 @@ workflow DABAR_WGPA {
     //
     // WORKFLOW: Run pipeline
     //
-    WGPA (
+    CHAINCNE (
         samplesheet,
         params.outdir,
         // With the strict syntax parser a CLI value such as '--liftover false' arrives as the string 'false'
@@ -74,7 +74,7 @@ workflow {
     //
     // WORKFLOW: Run main workflow
     //
-    DABAR_WGPA (
+    DABAR_CHAINCNE (
         PIPELINE_INITIALISATION.out.samplesheet
     )
     //

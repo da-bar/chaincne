@@ -30,7 +30,7 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                { assert snapshot(removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml")).match() },
+                { assert snapshot(removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml")).match() },
                 { assert lastal.size() == 1 },
                 { assert file("${metaDir}/nextflow.log").text.contains("Pair 'scer_seub': lastal runs with 2 threads (-P 2)") },
                 { assert new File("${params.outdir}/scer_seub/nets").list().any { name -> name.endsWith('.noClass.net.gz') } }

@@ -1,5 +1,5 @@
 //
-// Subworkflow with functionality specific to the da-bar/wgpa pipeline
+// Subworkflow with functionality specific to the da-bar/chaincne pipeline
 //
 
 /*

@@ -45,7 +45,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             },
             [
@@ -53,7 +53,7 @@
                 "genomes/scer_small.2bit",
                 "genomes/scer_small.sizes",
                 "pipeline_info",
-                "pipeline_info/wgpa_software_versions.yml",
+                "pipeline_info/chaincne_software_versions.yml",
                 "scer_small_self",
                 "scer_small_self/alignment",
                 "scer_small_self/alignment/scer_small_scer_small.maf.gz",

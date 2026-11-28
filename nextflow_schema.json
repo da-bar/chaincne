@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/da-bar/wgpa/master/nextflow_schema.json",
-    "title": "da-bar/wgpa pipeline parameters",
+    "$id": "https://raw.githubusercontent.com/da-bar/chaincne/master/nextflow_schema.json",
+    "title": "da-bar/chaincne pipeline parameters",
     "description": "Whole-genome pairwise alignment, chaining, netting, liftOver chains and CNE calling",
     "type": "object",
     "$defs": {

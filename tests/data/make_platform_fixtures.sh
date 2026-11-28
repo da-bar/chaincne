@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# make_platform_fixtures.sh: make the platform-dependent test references of da-bar/wgpa
+# make_platform_fixtures.sh: make the platform-dependent test references of da-bar/chaincne
 #
 # axtChain, and so the kent steps that follow it, do not give byte-identical files on every platform: on
 # macOS arm64 and Linux x86_64, chains of equal score come out in a different order (most likely because the
@@ -37,7 +37,7 @@
 # the way and stops if they differ from the shared ones: the platform then differs before axtChain.
 #
 # <platform> is `uname -s`-`uname -m` in lower case (darwin-arm64, linux-x86_64, linux-aarch64, ...). The tests
-# compute the same key from the JVM (tests/lib/PlatformReferences.groovy) or read it from WGPA_TEST_PLATFORM.
+# compute the same key from the JVM (tests/lib/PlatformReferences.groovy) or read it from CHAINCNE_TEST_PLATFORM.
 #
 # Usage:
 #   tests/data/make_platform_fixtures.sh [--platform <key>] [--outdir <dir>] [--small-only] [--workdir <dir>]
@@ -96,7 +96,7 @@ if [ -n "$workdir" ]; then
     mkdir -p "$workdir"
     work=$(cd "$workdir" && pwd)
 else
-    work=$(mktemp -d "${TMPDIR:-/tmp}/wgpa_fixtures.XXXXXX")
+    work=$(mktemp -d "${TMPDIR:-/tmp}/chaincne_fixtures.XXXXXX")
     # close the log in the work dir before removing it (an open file keeps an NFS directory from being removed)
     trap 'exec 2>&3; trap - ERR; rm -rf "$work"' EXIT
 fi

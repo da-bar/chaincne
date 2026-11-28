@@ -45,7 +45,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             },
             [
@@ -72,7 +72,7 @@
                 "genomes/S_eubayanus.2bit",
                 "genomes/S_eubayanus.sizes",
                 "pipeline_info",
-                "pipeline_info/wgpa_software_versions.yml"
+                "pipeline_info/chaincne_software_versions.yml"
             ],
             [
                 "S_cerevisiae_S_eubayanus.maf.gz:md5,5da52c1e1a06c0eaf49ee1846afeab72",
@@ -136,7 +136,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             },
             [
@@ -163,7 +163,7 @@
                 "genomes/S_eubayanus.2bit",
                 "genomes/S_eubayanus.sizes",
                 "pipeline_info",
-                "pipeline_info/wgpa_software_versions.yml"
+                "pipeline_info/chaincne_software_versions.yml"
             ]
         ],
         "timestamp": "2026-09-25T10:57:22.901397",

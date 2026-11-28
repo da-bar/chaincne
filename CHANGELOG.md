@@ -1,4 +1,4 @@
-# da-bar/wgpa: Changelog
+# da-bar/chaincne: Changelog
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -9,6 +9,7 @@ Rewrite of v1.0.0 (commit `0280044`) on the [nf-core](https://nf-co.re/) templat
 
 ### `Added`
 
+- The pipeline is named `chaincne` (formerly `wgpa`); its GitHub repository is [da-bar/chaincne](https://github.com/da-bar/chaincne) (formerly `da-bar/wgpa`). v1.0.0 stays at [da-bar/whole_genome_pairwise_alignment](https://github.com/da-bar/whole_genome_pairwise_alignment).
 - Samplesheet input (`--input`): any number of genome pairs, columns `id`, `target`, `query` and optional `preset`.
 - All three CNEr presets (`near`, `medium`, `far`), per pair or with `--preset` (default `near`), with their scoring matrices in `assets/matrices`.
 - UCSC liftOver chains, `<target>To<Query>.over.chain.gz` (`--liftover`, default `true`).
@@ -29,7 +30,7 @@ Rewrite of v1.0.0 (commit `0280044`) on the [nf-core](https://nf-co.re/) templat
 - Local modules `lastz` (LASTZ, one task per chunk of target sequences), `ucsc/lavtopsl` (UCSC_LAVTOPSL), `mummer4/nucmer` (MUMMER4_NUCMER) and `convert/delta2psl` (CONVERT_DELTA2PSL, a gawk converter checked against the sequences on the yeast pair and on a synthetic pair with known indels on both strands, `tests/data/delta2psl`), with nf-test tests, and pipeline tests for the aligners (`tests/aligners.nf.test`).
 - Local module `check/alignment` (CHECK_ALIGNMENT): checks that the target and query sequence names and lengths of an alignment input are those of the pair's FASTA files, and stops the pipeline with a list of the sequences that do not fit, saying when target and query look swapped.
 - Tests for alignment inputs (`tests/alignment_input.nf.test`): a MAF input (`tests/data/yeast_small/small.maf.gz`, made with the v1.0.0 lastal command), a PSL input and a MAF with the target on the `-` strand each reproduce every yeast_small fixture byte for byte; target and query swapped fails in the check; a samplesheet mixing a LAST pair and a MAF pair makes one LAST index only.
-- Platform-dependent test references for macOS arm64 (`darwin-arm64`) and Linux x86_64 (`linux-x86_64`): the chain, net, axt and liftOver files that `axtChain` and the kent steps after it make, which differ between the two platforms, are in `tests/data/yeast/platform/<platform>/` and `tests/data/yeast_small/platform/<platform>/`. `tests/data/make_platform_fixtures.sh` makes them with the v1.0.0 command lines, from the platform-independent inputs, so that another platform can be added; the Linux ones were made on a Debian 13 x86_64 server, where v1.0.0 itself gives the same md5s on the yeast test pair. The tests pick the references of the platform they run on (`tests/lib/PlatformReferences.groovy`, override with `WGPA_TEST_PLATFORM`), and fail with a message pointing to the script on a platform that has none. See `tests/data/README.md`.
+- Platform-dependent test references for macOS arm64 (`darwin-arm64`) and Linux x86_64 (`linux-x86_64`): the chain, net, axt and liftOver files that `axtChain` and the kent steps after it make, which differ between the two platforms, are in `tests/data/yeast/platform/<platform>/` and `tests/data/yeast_small/platform/<platform>/`. `tests/data/make_platform_fixtures.sh` makes them with the v1.0.0 command lines, from the platform-independent inputs, so that another platform can be added; the Linux ones were made on a Debian 13 x86_64 server, where v1.0.0 itself gives the same md5s on the yeast test pair. The tests pick the references of the platform they run on (`tests/lib/PlatformReferences.groovy`, override with `CHAINCNE_TEST_PLATFORM`), and fail with a message pointing to the script on a platform that has none. See `tests/data/README.md`.
 
 ### `Changed`
 

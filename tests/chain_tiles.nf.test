@@ -52,7 +52,7 @@ nextflow_pipeline {
             assert workflow.success
             assertAll(
                 // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                { assert snapshot(removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml")).match() },
+                { assert snapshot(removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml")).match() },
                 // One split, one axtChain per tile, one chainMergeSort for the pair
                 { assert tasks.count { name -> name.contains(':CONVERT_SPLITPSL') } == 1 },
                 { assert tasks.count { name -> name.contains(':UCSC_AXTCHAIN') } == 6 },

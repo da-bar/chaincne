@@ -77,7 +77,7 @@ nextflow_pipeline {
                 ].collect { name -> name.toString() }.sort() },
                 { assert snapshot(
                     // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                     // All stable path name, with a relative path
                     stable_path,
                     // All files with stable contents that do not depend on the platform
@@ -133,7 +133,7 @@ nextflow_pipeline {
                     "${stem}.noClass.net.gz", "${stem}.query.net.gz", "${stem}.target.net.gz", 'scer_smallToSeub_small.over.chain.gz',
                 ].collect { name -> name.toString() }.sort() },
                 { assert snapshot(
-                    removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                     stable_path,
                     PlatformReferences.platformIndependent(stable_content)
                 ).match() }
@@ -301,9 +301,9 @@ nextflow_pipeline {
             assert workflow.success
             assertAll(
                 // One LAST index, for the target of the pair aligned with LAST only
-                { assert tasks.findAll { name -> name.contains(':LAST_LASTDB') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:LAST_LASTDB (seub_small)' ] },
-                { assert tasks.findAll { name -> name.contains(':LAST_LASTAL') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:LAST_LASTAL (seub_scer_lastal)' ] },
-                { assert tasks.findAll { name -> name.contains(':CHECK_ALIGNMENT') } == [ 'DABAR_WGPA:WGPA:PAIRWISE_ALIGN:CHECK_ALIGNMENT (scer_seub_maf)' ] },
+                { assert tasks.findAll { name -> name.contains(':LAST_LASTDB') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:LAST_LASTDB (seub_small)' ] },
+                { assert tasks.findAll { name -> name.contains(':LAST_LASTAL') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:LAST_LASTAL (seub_scer_lastal)' ] },
+                { assert tasks.findAll { name -> name.contains(':CHECK_ALIGNMENT') } == [ 'DABAR_CHAINCNE:CHAINCNE:PAIRWISE_ALIGN:CHECK_ALIGNMENT (scer_seub_maf)' ] },
                 { assert tasks.count { name -> name.contains(':LAST_MAFCONVERT') } == 2 },
                 // Each genome prepared once
                 { assert tasks.count { name -> name.contains(':UCSC_FATOTWOBIT') } == 2 },
@@ -336,7 +336,7 @@ nextflow_pipeline {
                     "${s}.noClass.net.gz", "${s}.query.net.gz", "${s}.target.net.gz",
                 ] }.plus([ 'scer_smallToSeub_small.over.chain.gz', 'seub_smallToScer_small.over.chain.gz' ]).collect { name -> name.toString() }.sort() },
                 { assert snapshot(
-                    removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                     stable_path,
                     PlatformReferences.platformIndependent(stable_content)
                 ).match() }

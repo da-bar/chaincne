@@ -85,7 +85,7 @@ nextflow_pipeline {
                 ].collect { name -> name.toString() }.sort() },
                 { assert snapshot(
                     // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                    removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                     // All stable path name, with a relative path
                     stable_path,
                     // All files with stable contents that do not depend on the platform (MAF, PSL, LAST statistics, 2bit, sizes)
@@ -117,7 +117,7 @@ nextflow_pipeline {
             assert workflow.success
             assertAll(
                 { assert snapshot(
-                    removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                     stable_name
                 ).match() }
             )

@@ -61,9 +61,9 @@ for production runs and CI.
 
 `tests/lib/PlatformReferences.groovy` (on the class path of every nf-test test) makes the platform key from the
 JVM's `os.name` and `os.arch`, as `uname -s`-`uname -m` in lower case: `darwin-arm64`, `linux-x86_64`,
-`linux-aarch64`, and so on. The environment variable `WGPA_TEST_PLATFORM` overrides it, for tools that run in
+`linux-aarch64`, and so on. The environment variable `CHAINCNE_TEST_PLATFORM` overrides it, for tools that run in
 containers of another platform (for example `-profile docker` on macOS runs the `linux/amd64` containers:
-`WGPA_TEST_PLATFORM=linux-x86_64`).
+`CHAINCNE_TEST_PLATFORM=linux-x86_64`).
 
 There is no fallback: on a platform without references, every test that needs them fails with a message that
 points to `make_platform_fixtures.sh`.

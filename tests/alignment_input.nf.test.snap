@@ -48,7 +48,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             },
             [
@@ -58,7 +58,7 @@
                 "genomes/seub_small.2bit",
                 "genomes/seub_small.sizes",
                 "pipeline_info",
-                "pipeline_info/wgpa_software_versions.yml",
+                "pipeline_info/chaincne_software_versions.yml",
                 "scer_seub_maf",
                 "scer_seub_maf/alignment",
                 "scer_seub_maf/alignment/scer_small_seub_small.psl.gz",
@@ -152,7 +152,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             },
             [
@@ -162,7 +162,7 @@
                 "genomes/seub_small.2bit",
                 "genomes/seub_small.sizes",
                 "pipeline_info",
-                "pipeline_info/wgpa_software_versions.yml",
+                "pipeline_info/chaincne_software_versions.yml",
                 "scer_seub_maf",
                 "scer_seub_maf/alignment",
                 "scer_seub_maf/alignment/scer_small_seub_small.psl.gz",
@@ -233,7 +233,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             },
             [
@@ -243,7 +243,7 @@
                 "genomes/seub_small.2bit",
                 "genomes/seub_small.sizes",
                 "pipeline_info",
-                "pipeline_info/wgpa_software_versions.yml",
+                "pipeline_info/chaincne_software_versions.yml",
                 "scer_seub_psl",
                 "scer_seub_psl/axt",
                 "scer_seub_psl/axt/scer_small_seub_small.net.axt.gz",

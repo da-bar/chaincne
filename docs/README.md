@@ -1,6 +1,6 @@
-# da-bar/wgpa: Documentation
+# da-bar/chaincne: Documentation
 
-The da-bar/wgpa documentation is split into the following pages:
+The da-bar/chaincne documentation is split into the following pages:
 
 - [Usage](usage.md)
   - An overview of how the pipeline works, how to run it and a description of all of the different command-line flags.

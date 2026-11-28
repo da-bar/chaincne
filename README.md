@@ -1,7 +1,7 @@
-# da-bar/wgpa
+# da-bar/chaincne
 
-[![GitHub Actions CI Status](https://github.com/da-bar/whole_genome_pairwise_alignment/actions/workflows/nf-test.yml/badge.svg)](https://github.com/da-bar/whole_genome_pairwise_alignment/actions/workflows/nf-test.yml)
-[![GitHub Actions Linting Status](https://github.com/da-bar/whole_genome_pairwise_alignment/actions/workflows/linting.yml/badge.svg)](https://github.com/da-bar/whole_genome_pairwise_alignment/actions/workflows/linting.yml)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![GitHub Actions CI Status](https://github.com/da-bar/chaincne/actions/workflows/nf-test.yml/badge.svg)](https://github.com/da-bar/chaincne/actions/workflows/nf-test.yml)
+[![GitHub Actions Linting Status](https://github.com/da-bar/chaincne/actions/workflows/linting.yml/badge.svg)](https://github.com/da-bar/chaincne/actions/workflows/linting.yml)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)
 [![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)
 
 [![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)
@@ -12,7 +12,7 @@
 
 ## Introduction
 
-**da-bar/wgpa** (whole-genome pairwise alignment) aligns whole genomes pair by pair and turns the alignments into the chains, nets and liftOver files used for comparative genomics. It takes a samplesheet of genome pairs (target and query FASTA files), aligns each query to its target with [LAST](https://gitlab.com/mcfrith/last) (or, per pair, with [LASTZ](https://github.com/lastz/lastz) or [MUMmer4](https://github.com/mummer4/mummer)), and then chains and nets the alignments with the [UCSC kent utilities](https://genome.ucsc.edu/goldenPath/help/chain.html), using the alignment presets of the Bioconductor package [CNEr](https://bioconductor.org/packages/CNEr/). Calling conserved non-coding elements (CNEs) will be added in a later release.
+**da-bar/chaincne** aligns whole genomes pair by pair and turns the alignments into the chains, nets and liftOver files used for comparative genomics. It takes a samplesheet of genome pairs (target and query FASTA files), aligns each query to its target with [LAST](https://gitlab.com/mcfrith/last) (or, per pair, with [LASTZ](https://github.com/lastz/lastz) or [MUMmer4](https://github.com/mummer4/mummer)), and then chains and nets the alignments with the [UCSC kent utilities](https://genome.ucsc.edu/goldenPath/help/chain.html), using the alignment presets of the Bioconductor package [CNEr](https://bioconductor.org/packages/CNEr/). Calling conserved non-coding elements (CNEs) will be added in a later release.
 
 Version 2 is a rewrite of [v1.0.0](https://github.com/da-bar/whole_genome_pairwise_alignment/tree/0280044394116c215d12f91ad8d257a77d72dc1e) on the [nf-core](https://nf-co.re/) template. v1.0.0 was a small Nextflow script that called the CNEr R wrappers for one genome pair. v2 runs the same programs with the same command lines, without R. On the v1.0.0 test pair (_Saccharomyces cerevisiae_ target, _S. eubayanus_ query), every file that v1.0.0 also made, the MAF included, is byte-identical to the v1.0.0 file on the same platform once it is decompressed. The chain, net and axt files differ slightly between macOS and Linux, for v1.0.0 as for v2; Linux x86_64 is the reference platform (see [Relation to v1.0.0](#relation-to-v100)).
 
@@ -59,7 +59,7 @@ A genome can be used in any number of pairs, and as the target of one pair and t
 Now, you can run the pipeline using:
 
 ```bash
-nextflow run da-bar/whole_genome_pairwise_alignment \
+nextflow run da-bar/chaincne \
    -r dev \
    -profile <docker/singularity/conda/.../institute> \
    --input samplesheet.csv \
@@ -154,7 +154,7 @@ What changed from v1.0.0:
 
 ## Credits
 
-da-bar/wgpa was originally written by Damir Baranasic.
+da-bar/chaincne was originally written by Damir Baranasic.
 
 ## Contributions and Support
 
@@ -171,9 +171,9 @@ This pipeline relies on external tools: LAST, LASTZ, MUMmer4, the UCSC kent util
 
 ## Citations
 
-<!-- If you use da-bar/wgpa for your analysis, please cite it using the following doi: [10.5281/zenodo.XXXXXX](https://doi.org/10.5281/zenodo.XXXXXX) -->
+<!-- If you use da-bar/chaincne for your analysis, please cite it using the following doi: [10.5281/zenodo.XXXXXX](https://doi.org/10.5281/zenodo.XXXXXX) -->
 
-If you use da-bar/wgpa, please cite the tools it runs:
+If you use da-bar/chaincne, please cite the tools it runs:
 
 - LAST: Kiełbasa SM, Wan R, Sato K, Horton P, Frith MC. Adaptive seeds tame genomic sequence comparison. _Genome Res._ 2011;21(3):487-493. doi: [10.1101/gr.113985.110](https://doi.org/10.1101/gr.113985.110).
 - LASTZ (pairs aligned with `lastz`): Harris RS. Improved pairwise alignment of genomic DNA. PhD thesis, The Pennsylvania State University; 2007.

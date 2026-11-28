@@ -1,10 +1,10 @@
-# da-bar/wgpa: Usage
+# da-bar/chaincne: Usage
 
 > _Documentation of pipeline parameters is generated automatically from the pipeline schema and can no longer be found in markdown files._
 
 ## Introduction
 
-da-bar/wgpa aligns genome pairs with LAST and chains and nets the alignments with the UCSC kent utilities, using the CNEr presets. Each row of the samplesheet is one pair: a target (reference) genome and a query genome. The target is the genome that the chains, nets, axt files and liftOver chains are referenced to; the query is aligned to it.
+da-bar/chaincne aligns genome pairs with LAST and chains and nets the alignments with the UCSC kent utilities, using the CNEr presets. Each row of the samplesheet is one pair: a target (reference) genome and a query genome. The target is the genome that the chains, nets, axt files and liftOver chains are referenced to; the query is aligned to it.
 
 ## Samplesheet input
 
@@ -180,7 +180,7 @@ The nf-core LAST_LASTAL module runs `lastal -P <task.cpus>`. The pipeline sets `
 For large genomes, split each query into chunks and align them in parallel instead:
 
 ```bash
-nextflow run da-bar/wgpa --input samplesheet.csv --outdir results --lastal_chunks 64
+nextflow run da-bar/chaincne --input samplesheet.csv --outdir results --lastal_chunks 64
 ```
 
 The query is cut between sequences, never inside one, into runs of consecutive sequences of about equal total length (local module `chunk/query`). Each chunk is aligned with one thread (`LAST_LASTAL_CHUNK`, the nf-core LAST_LASTAL module with the same options), and the chunk MAF files are joined in chunk order (local module `chunk/mergemaf`): the header of the first chunk, the alignment blocks of every chunk, and one `# Query sequences=` line with the sums. Because lastal aligns each query sequence on its own and, with one thread, writes them in query order, the joined MAF is the MAF of one single-threaded lastal run on the whole query, byte for byte, and so are all downstream outputs. The pipeline tests check this on the yeast test pair with 4 and with 100 chunks (`tests/lastal_chunks.nf.test`) against the v1.0.0 checksums and the outputs of the unchunked run.
@@ -215,7 +215,7 @@ The outputs are byte-identical to those of v1.0.0 on the same platform (checked 
 - On the yeast test pair, macOS arm64 and Linux x86_64 give the same chains, but chains of equal score come in a different order. The chain ids change with the order, and the nets pick a few different chains.
 - On a pair of carp chromosomes (about 24 Mb each), some chains also differ in content, by 0.0024% of the aligned bases.
 
-Linux x86_64 is the reference platform for production runs and for CI. Results made on macOS are just as valid, but compare them only with results made on macOS. The nf-test tests compare the platform-dependent files with references made on the same platform, `tests/data/<dataset>/platform/<platform>/` (see [`tests/data/README.md`](../tests/data/README.md)), and fail on a platform that has none. If the tools run in containers of another platform, for example `-profile docker` on macOS, set `WGPA_TEST_PLATFORM=linux-x86_64` for the tests.
+Linux x86_64 is the reference platform for production runs and for CI. Results made on macOS are just as valid, but compare them only with results made on macOS. The nf-test tests compare the platform-dependent files with references made on the same platform, `tests/data/<dataset>/platform/<platform>/` (see [`tests/data/README.md`](../tests/data/README.md)), and fail on a platform that has none. If the tools run in containers of another platform, for example `-profile docker` on macOS, set `CHAINCNE_TEST_PLATFORM=linux-x86_64` for the tests.
 
 ## Test profiles
 
@@ -229,10 +229,10 @@ The nf-test tests (`nf-test test`) use the copies in `tests/data/` and run offli
 The typical command for running the pipeline is as follows:
 
 ```bash
-nextflow run da-bar/whole_genome_pairwise_alignment -r dev --input ./samplesheet.csv --outdir ./results -profile docker
+nextflow run da-bar/chaincne -r dev --input ./samplesheet.csv --outdir ./results -profile docker
 ```
 
-(`da-bar/wgpa` is the pipeline name; the GitHub repository is `da-bar/whole_genome_pairwise_alignment`. You can also run a local clone with `nextflow run /path/to/whole_genome_pairwise_alignment ...`.)
+(`da-bar/chaincne` is the pipeline name and its GitHub repository. Development happens on the `dev` branch; until there is a release, `-r dev` runs the latest code. You can also run a local clone with `nextflow run /path/to/chaincne ...`.)
 
 This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
 
@@ -255,7 +255,7 @@ Pipeline settings can be provided in a `yaml` or `json` file via `-params-file <
 The above pipeline run specified with a params file in yaml format:
 
 ```bash
-nextflow run da-bar/whole_genome_pairwise_alignment -r dev -profile docker -params-file params.yaml
+nextflow run da-bar/chaincne -r dev -profile docker -params-file params.yaml
 ```
 
 with:
@@ -273,14 +273,14 @@ You can also generate such `YAML`/`JSON` files via [nf-core/launch](https://nf-c
 When you run the above command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:
 
 ```bash
-nextflow pull da-bar/whole_genome_pairwise_alignment
+nextflow pull da-bar/chaincne
 ```
 
 ### Reproducibility
 
 It is a good idea to specify the pipeline version when running the pipeline on your data. This ensures that a specific version of the pipeline code and software are used when you run your pipeline. If you keep using the same tag, you'll be running the same version of the pipeline, even if there have been changes to the code since.
 
-First, go to the [da-bar/wgpa releases page](https://github.com/da-bar/whole_genome_pairwise_alignment/releases) and find the latest pipeline version - numeric only (eg. `1.3.1`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.1`. Of course, you can switch to another version by changing the number after the `-r` flag.
+First, go to the [da-bar/chaincne releases page](https://github.com/da-bar/chaincne/releases) and find the latest pipeline version - numeric only (eg. `1.3.1`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.1`. Of course, you can switch to another version by changing the number after the `-r` flag.
 
 This version number will be logged in reports when you run the pipeline, so that you'll know what you used when you look back in the future.
 

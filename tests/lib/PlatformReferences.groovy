@@ -15,11 +15,11 @@ class PlatformReferences {
 
     /*
      * The platform key, `uname -s`-`uname -m` in lower case: darwin-arm64, linux-x86_64, linux-aarch64, ...
-     * From the JVM's os.name and os.arch, or from the environment variable WGPA_TEST_PLATFORM, e.g. for
+     * From the JVM's os.name and os.arch, or from the environment variable CHAINCNE_TEST_PLATFORM, e.g. for
      * containers (-profile docker on macOS runs the linux-x86_64 tools).
      */
     static String platform() {
-        def key = System.getenv('WGPA_TEST_PLATFORM')
+        def key = System.getenv('CHAINCNE_TEST_PLATFORM')
         if (key) {
             return key
         }
@@ -46,7 +46,7 @@ class PlatformReferences {
                 "axtChain and the kent steps after it give slightly different chain, net and axt files on different " +
                 "platforms, so the tests compare them with references made on the same platform. Make the references " +
                 "for this platform with ${SCRIPT} (see tests/data/README.md), or, if the tools run in containers of " +
-                "another platform, set WGPA_TEST_PLATFORM to that platform (e.g. linux-x86_64)."
+                "another platform, set CHAINCNE_TEST_PLATFORM to that platform (e.g. linux-x86_64)."
             )
         }
         return dir.path

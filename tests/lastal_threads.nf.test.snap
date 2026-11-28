@@ -45,7 +45,7 @@
                     "ucsc": 482
                 },
                 "Workflow": {
-                    "da-bar/wgpa": "v2.0.0dev"
+                    "da-bar/chaincne": "v2.0.0dev"
                 }
             }
         ],

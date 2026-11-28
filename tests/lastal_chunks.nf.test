@@ -83,7 +83,7 @@ nextflow_pipeline {
                     { assert chunk_files == default_files },
                     { assert snapshot(
                         // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
-                        removeNextflowVersion("$outputDir/pipeline_info/wgpa_software_versions.yml"),
+                        removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
                         // All stable path names, with a relative path: the same published files as the default run
                         getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
                     ).match() }
