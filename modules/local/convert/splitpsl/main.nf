@@ -26,14 +26,17 @@ process CONVERT_SPLITPSL {
     // output is one empty tile, tiles/empty.psl. The tiles are plain text, written in one pass over the PSL.
     def width = [3, "${[target_chunks.size(), query_chunks.size()].max()}".size()].max()
     def table = { chunks -> chunks.withIndex().collectMany { seqs, i -> seqs.collect { name -> "${name}\t${String.format("%0${width}d", i + 1)}" } }.join('\n') }
+    // A closure is called with call(): the strict syntax (Nextflow 26.04) does not allow table(...) for a local variable
+    def target_table = table.call(target_chunks)
+    def query_table  = table.call(query_chunks)
     """
     set -euo pipefail
 
     cat <<'END_TARGET_CHUNKS' > target_chunks.tsv
-${table(target_chunks)}
+${target_table}
 END_TARGET_CHUNKS
     cat <<'END_QUERY_CHUNKS' > query_chunks.tsv
-${table(query_chunks)}
+${query_table}
 END_QUERY_CHUNKS
 
     mkdir tiles
