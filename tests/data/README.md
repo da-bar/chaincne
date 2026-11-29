@@ -25,6 +25,12 @@ Shared by all platforms:
   `lastal -P 1 -a 600 -b 150 -e 3000 -p assets/matrices/near.lastal.mat -s 2 -f 1 scer_small <sequence>.fa | gzip --no-name`).
   Joined in order they are `small.maf.gz`, byte for byte (after decompression); the `chunk/mergemaf` module test
   checks this. MAF files are the same on every platform.
+- `yeast_small/pairgenomealign/scer_small___seub_small.m2m.maf.gz`: the many-to-many MAF of nf-core/pairgenomealign
+  3.0.5 (LAST 1652) for the pair, as pairgenomealign wrote it: `nextflow run nf-core/pairgenomealign -r 3.0.5 -profile
+  conda --target scer_small.fa --targetName scer_small --query seub_small.fa --queryName seub_small --m2m
+  --skip_assembly_qc --skip_dotplot_{o2m,o2o,m2o,m2m}`, with `process.resourceLimits = [ cpus: 8, memory: 16.GB ]`.
+  240 alignment blocks, 65 with the target on the `-` strand (pairgenomealign indexes both target strands). It
+  feeds the `alignment input - nf-core/pairgenomealign --m2m MAF` test.
 - `delta2psl/ref.fa`, `qry.fa`, `indels.delta`, `indels.psl`: a synthetic pair for the delta-to-PSL converter of the
   MUMmer4 aligner (`modules/local/convert/delta2psl`). `ref.fa` is 3000 bp of random sequence (`r1`); `qry.fa` holds
   `r1` with 5 bp deleted after position 500, 3 bp inserted after position 1200 and one mismatch (`qf`), and its
