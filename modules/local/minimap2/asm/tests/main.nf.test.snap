@@ -1,0 +1,84 @@
+{
+    "yeast_small - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "small"
+                        },
+                        "small.paf.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MINIMAP2_ASM",
+                        "minimap2",
+                        "2.30-r1287"
+                    ]
+                ],
+                "paf": [
+                    [
+                        {
+                            "id": "small"
+                        },
+                        "small.paf.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_minimap2": [
+                    [
+                        "MINIMAP2_ASM",
+                        "minimap2",
+                        "2.30-r1287"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-29T09:17:38.245292",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "yeast_small - asm20": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "small"
+                        },
+                        "small.paf.gz:md5,35663a96d9544d7f4815e4c05f6815d2"
+                    ]
+                ],
+                "1": [
+                    [
+                        "MINIMAP2_ASM",
+                        "minimap2",
+                        "2.30-r1287"
+                    ]
+                ],
+                "paf": [
+                    [
+                        {
+                            "id": "small"
+                        },
+                        "small.paf.gz:md5,35663a96d9544d7f4815e4c05f6815d2"
+                    ]
+                ],
+                "versions_minimap2": [
+                    [
+                        "MINIMAP2_ASM",
+                        "minimap2",
+                        "2.30-r1287"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-29T09:17:29.99879",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

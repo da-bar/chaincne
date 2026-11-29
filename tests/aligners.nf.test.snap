@@ -1,8 +1,11 @@
 {
-    "LAST, LASTZ and MUMmer4 pairs - yeast_small": {
+    "LAST, LASTZ, MUMmer4 and minimap2 pairs - yeast_small": {
         "content": [
             {
                 "CONVERT_DELTA2PSL": {
+                    "gawk": "5.3.1"
+                },
+                "CONVERT_PAF2PSL": {
                     "gawk": "5.3.1"
                 },
                 "LASTZ": {
@@ -16,6 +19,9 @@
                 },
                 "LAST_MAFCONVERT": {
                     "last": 1652
+                },
+                "MINIMAP2_ASM": {
+                    "minimap2": "2.30-r1287"
                 },
                 "MUMMER4_NUCMER": {
                     "mummer4": "4.0.1"
@@ -100,6 +106,22 @@
                 "scer_seub_lastz/nets/scer_small_seub_small.noClass.net.gz",
                 "scer_seub_lastz/nets/scer_small_seub_small.query.net.gz",
                 "scer_seub_lastz/nets/scer_small_seub_small.target.net.gz",
+                "scer_seub_minimap2",
+                "scer_seub_minimap2/alignment",
+                "scer_seub_minimap2/alignment/scer_small_seub_small.paf.gz",
+                "scer_seub_minimap2/alignment/scer_small_seub_small.psl.gz",
+                "scer_seub_minimap2/axt",
+                "scer_seub_minimap2/axt/scer_small_seub_small.net.axt.gz",
+                "scer_seub_minimap2/chains",
+                "scer_seub_minimap2/chains/scer_small_seub_small.all.chain.gz",
+                "scer_seub_minimap2/chains/scer_small_seub_small.all.pre.chain.gz",
+                "scer_seub_minimap2/chains/scer_small_seub_small.chain.gz",
+                "scer_seub_minimap2/liftover",
+                "scer_seub_minimap2/liftover/scer_smallToSeub_small.over.chain.gz",
+                "scer_seub_minimap2/nets",
+                "scer_seub_minimap2/nets/scer_small_seub_small.noClass.net.gz",
+                "scer_seub_minimap2/nets/scer_small_seub_small.query.net.gz",
+                "scer_seub_minimap2/nets/scer_small_seub_small.target.net.gz",
                 "scer_seub_mummer",
                 "scer_seub_mummer/alignment",
                 "scer_seub_mummer/alignment/scer_small_seub_small.delta.gz",
@@ -126,13 +148,15 @@
                 "scer_small_seub_small.psl.gz:md5,6cd0579523b4941880fa24fff7b9425f",
                 "scer_small_seub_small.tsv:md5,f0670c29ea44878c7d7423539c446edc",
                 "scer_small_seub_small.psl.gz:md5,fedc6560c48275954cf8caab199b932a",
+                "scer_small_seub_small.paf.gz:md5,35663a96d9544d7f4815e4c05f6815d2",
+                "scer_small_seub_small.psl.gz:md5,72d21ae4fb2f7a23c979199d4a3c4ebd",
                 "scer_small_seub_small.psl.gz:md5,2181dae510b2de310007fbd716861b32"
             ]
         ],
-        "timestamp": "2026-11-09T16:31:50.20618739",
+        "timestamp": "2026-11-29T09:19:41.254687",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.04.6"
         }
     }
 }

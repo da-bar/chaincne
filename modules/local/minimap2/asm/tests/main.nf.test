@@ -1,0 +1,62 @@
+nextflow_process {
+
+    name "Test Process MINIMAP2_ASM"
+    script "../main.nf"
+    process "MINIMAP2_ASM"
+    config "./nextflow.config"
+    tag "modules"
+    tag "modules_local"
+    tag "minimap2"
+    tag "minimap2/asm"
+
+    test("yeast_small - asm20") {
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [ id:'small' ], // meta map
+                    file("${projectDir}/tests/data/yeast_small/scer_small.fa", checkIfExists: true),
+                    file("${projectDir}/tests/data/yeast_small/seub_small.fa", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            def lines = new java.util.zip.GZIPInputStream(new FileInputStream(process.out.paf[0][1].toString())).withCloseable { gz -> gz.getText('UTF-8').readLines() }
+            assertAll(
+                { assert process.success },
+                // minimap2 writes the same PAF with any number of threads (checked with 1, 4 and 8 on this pair)
+                { assert snapshot(process.out).match() },
+                { assert lines.size() > 0 },
+                // Every line has a base-level CIGAR with '=' and 'X' operations (-c --eqx) and no 'M'
+                { assert lines.every { line -> line =~ /\tcg:Z:[0-9=XID]+(\t|$)/ } }
+            )
+        }
+    }
+
+    test("yeast_small - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [ id:'small' ], // meta map
+                    file("${projectDir}/tests/data/yeast_small/scer_small.fa", checkIfExists: true),
+                    file("${projectDir}/tests/data/yeast_small/seub_small.fa", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

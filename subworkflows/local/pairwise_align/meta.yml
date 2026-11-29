@@ -7,7 +7,9 @@ description: |
   aligned with LAST. LASTZ (meta.aligner 'lastz'): one lastz per (target sequence, query sequence) on
   the 2bit files with the CNEr options of the preset, in one task per chunk of target sequences
   (lastz_chunk_size), joined in target order and converted with lavToPsl. MUMmer4 (meta.aligner
-  'mummer'): nucmer, and the delta file converted to PSL (convert/delta2psl). A pair with an alignment
+  'mummer'): nucmer, and the delta file converted to PSL (convert/delta2psl). minimap2 (meta.aligner
+  'minimap2'): minimap2 -c --eqx with an assembly preset, and the PAF converted to PSL (convert/paf2psl).
+  A pair with an alignment
   input (samplesheet column alignment, MAF or PSL) is not aligned: its sequence names and lengths are
   checked against the pair's sizes files (check/alignment), and a MAF is converted to PSL.
   With lastal_chunks > 1, each query is split into chunks of whole, consecutive sequences
@@ -19,6 +21,7 @@ keywords:
   - last
   - lastz
   - mummer
+  - minimap2
   - maf
   - psl
 components:
@@ -32,6 +35,8 @@ components:
   - ucsc/lavtopsl
   - mummer4/nucmer
   - convert/delta2psl
+  - minimap2/asm
+  - convert/paf2psl
 input:
   - ch_samplesheet:
       type: file
@@ -39,7 +44,8 @@ input:
         Channel with one item per genome pair
         Structure: [ val(meta), path(target_fasta), path(query_fasta), path(alignment) ]
         meta: [ id, preset, target_name, query_name ], plus alignment_format ('maf' or 'psl') for a pair
-        with an alignment input, or aligner ('lastz' or 'mummer') for a pair aligned with LASTZ or MUMmer4;
+        with an alignment input, or aligner ('lastz', 'mummer' or 'minimap2') for a pair aligned with LASTZ,
+        MUMmer4 or minimap2;
         alignment is [] for a pair that is aligned here
       pattern: "*.{fa,fasta,fna,maf,psl}{,.gz}"
   - ch_lastal_matrix:
@@ -88,10 +94,16 @@ output:
         Gzipped nucmer delta file of each pair aligned with MUMmer4
         Structure: [ val(meta), path(delta.gz) ]
       pattern: "*.delta.gz"
+  - paf:
+      type: file
+      description: |
+        Gzipped minimap2 PAF file (with cg:Z: CIGARs) of each pair aligned with minimap2
+        Structure: [ val(meta), path(paf.gz) ]
+      pattern: "*.paf.gz"
   - psl:
       type: file
       description: |
-        PSL alignment of each pair: gzipped output of maf-convert psl, lavToPsl or the delta converter,
+        PSL alignment of each pair: gzipped output of maf-convert psl, lavToPsl or the delta or PAF converter,
         or a PSL alignment input as given
         Structure: [ val(meta), path(psl) ]
       pattern: "*.psl{,.gz}"

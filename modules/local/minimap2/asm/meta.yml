@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "minimap2_asm"
+description: Align a query genome to a target genome with minimap2 (assembly-to-assembly), PAF with a base-level CIGAR
+keywords:
+  - alignment
+  - whole-genome alignment
+  - minimap2
+  - paf
+tools:
+  - minimap2:
+      description: |
+        A versatile pairwise aligner for genomic and spliced nucleotide sequences. Here it runs in an assembly
+        preset (-x asm5, asm10 or asm20, from ext.args) with -c --eqx, so that each PAF line carries its
+        base-level alignment as a CIGAR with '=' and 'X' operations.
+      homepage: https://github.com/lh3/minimap2
+      documentation: https://lh3.github.io/minimap2/minimap2.html
+      tool_dev_url: https://github.com/lh3/minimap2
+      doi: "10.1093/bioinformatics/bty191"
+      licence: ["MIT"]
+      identifier: biotools:minimap2
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'target_query' ]`
+    - target_fasta:
+        type: file
+        description: Target (reference) genome FASTA, plain or gzipped
+        pattern: "*.{fa,fasta,fna}{,.gz}"
+        ontologies:
+          - edam: http://edamontology.org/format_1929 # FASTA
+    - query_fasta:
+        type: file
+        description: Query genome FASTA, plain or gzipped
+        pattern: "*.{fa,fasta,fna}{,.gz}"
+        ontologies:
+          - edam: http://edamontology.org/format_1929 # FASTA
+output:
+  paf:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'target_query' ]`
+      - "*.paf.gz":
+          type: file
+          description: "Gzipped PAF alignments of the query to the target, with cg:Z: CIGARs"
+          pattern: "*.paf.gz"
+          ontologies:
+            - edam: http://edamontology.org/format_3953 # PAF
+  versions_minimap2:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - minimap2:
+          type: string
+          description: The name of the tool
+      - minimap2 --version:
+          type: string
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - minimap2:
+          type: string
+          description: The name of the tool
+      - minimap2 --version:
+          type: string
+          description: The expression to obtain the version of the tool
+authors:
+  - "@da-bar"
+maintainers:
+  - "@da-bar"

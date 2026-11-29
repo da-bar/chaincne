@@ -1,0 +1,125 @@
+{
+    "synthetic indels - both strands": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "indels"
+                        },
+                        "indels.psl.gz:md5,84d62273f1b95378f18009b5932e3674"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CONVERT_PAF2PSL",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ],
+                "psl": [
+                    [
+                        {
+                            "id": "indels"
+                        },
+                        "indels.psl.gz:md5,84d62273f1b95378f18009b5932e3674"
+                    ]
+                ],
+                "versions_gawk": [
+                    [
+                        "CONVERT_PAF2PSL",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-29T09:16:40.102619",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "yeast_small - minimap2": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "small"
+                        },
+                        "small.psl.gz:md5,72d21ae4fb2f7a23c979199d4a3c4ebd"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CONVERT_PAF2PSL",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ],
+                "psl": [
+                    [
+                        {
+                            "id": "small"
+                        },
+                        "small.psl.gz:md5,72d21ae4fb2f7a23c979199d4a3c4ebd"
+                    ]
+                ],
+                "versions_gawk": [
+                    [
+                        "CONVERT_PAF2PSL",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-29T09:17:04.490382",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "synthetic indels - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "indels"
+                        },
+                        "indels.psl.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CONVERT_PAF2PSL",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ],
+                "psl": [
+                    [
+                        {
+                            "id": "indels"
+                        },
+                        "indels.psl.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_gawk": [
+                    [
+                        "CONVERT_PAF2PSL",
+                        "gawk",
+                        "5.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-29T09:17:21.024538",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

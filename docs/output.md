@@ -38,7 +38,7 @@ In the file names, `<target>` and `<query>` are the genome names: the FASTA file
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
 - [Genomes](#genomes) - 2bit and sizes files of each genome
-- [Alignment](#alignment) - alignments of LAST (MAF, PSL), LASTZ (PSL) or MUMmer4 (delta, PSL), or the PSL of an alignment input
+- [Alignment](#alignment) - alignments of LAST (MAF, PSL), LASTZ (PSL), MUMmer4 (delta, PSL) or minimap2 (PAF, PSL), or the PSL of an alignment input
 - [Chains](#chains) - axtChain chains, merged and filtered
 - [Nets](#nets) - chainNet nets and the syntenic net
 - [Net alignments](#net-alignments) - alignments of the syntenic net in axt format
@@ -70,7 +70,7 @@ Each distinct FASTA file gives one pair of files, however many pairs use it. The
 
 </details>
 
-For a pair aligned with LASTZ (`aligner` `lastz`), `alignment/` holds `<target>_<query>.psl.gz`, the `lavToPsl` conversion of all `lastz` runs of the pair (the LAV files are not published). For a pair aligned with MUMmer4 (`aligner` `mummer`), it holds `<target>_<query>.delta.gz`, the `nucmer` delta file, and `<target>_<query>.psl.gz`, its alignments in PSL format, sorted by position. See [usage](usage.md#aligners).
+For a pair aligned with LASTZ (`aligner` `lastz`), `alignment/` holds `<target>_<query>.psl.gz`, the `lavToPsl` conversion of all `lastz` runs of the pair (the LAV files are not published). For a pair aligned with MUMmer4 (`aligner` `mummer`), it holds `<target>_<query>.delta.gz`, the `nucmer` delta file, and `<target>_<query>.psl.gz`, its alignments in PSL format, sorted by position. For a pair aligned with minimap2 (`aligner` `minimap2`), it holds `<target>_<query>.paf.gz`, the `minimap2` alignments in [PAF](https://github.com/lh3/miniasm/blob/master/PAF.md) format with base-level CIGARs (`cg:Z:`), and `<target>_<query>.psl.gz`, their PSL conversion, sorted by position. See [usage](usage.md#aligners).
 
 For a pair that starts from an existing alignment (samplesheet column `alignment`, see [usage](usage.md#starting-from-an-existing-alignment-nf-corepairgenomealign)), `alignment/` holds only `<target>_<query>.psl.gz`, converted from the MAF input; the MAF itself and the `.tsv` statistics are not made. For a PSL input the folder is not made, because the PSL goes to `axtChain` as it is. The other folders are the same as for a pair aligned by the pipeline.
 

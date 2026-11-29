@@ -27,7 +27,7 @@ seub_vs_scer,/data/genomes/S_eubayanus.fa,/data/genomes/S_cerevisiae.fa,near
 | `target`    | Target genome FASTA file, with the extension `.fa`, `.fasta` or `.fna`, optionally followed by `.gz`.                                                                                                                                                                                                                                            |
 | `query`     | Query genome FASTA file, same formats as `target`.                                                                                                                                                                                                                                                                                               |
 | `preset`    | Optional. `near`, `medium` or `far` (see [Presets](#presets)). Leave it empty, or leave the column out, to use `--preset`.                                                                                                                                                                                                                       |
-| `aligner`   | Optional. `last`, `lastz` or `mummer` (see [Aligners](#aligners)). Leave it empty, or leave the column out, to use `--aligner` (default `last`). Must be empty for a pair with an `alignment`.                                                                                                                                                   |
+| `aligner`   | Optional. `last`, `lastz`, `mummer` or `minimap2` (see [Aligners](#aligners)). Leave it empty, or leave the column out, to use `--aligner` (default `last`). Must be empty for a pair with an `alignment`.                                                                                                                                       |
 | `alignment` | Optional. An existing alignment of the query to the target: a MAF or PSL file (`.maf`, `.psl`, optionally followed by `.gz`). The pair is then not aligned; see [Starting from an existing alignment](#starting-from-an-existing-alignment-nf-corepairgenomealign). Leave it empty, or leave the column out, to align the pair with its aligner. |
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
@@ -37,7 +37,7 @@ Notes:
 - Pair ids can contain letters, digits, `.`, `_` and `-`, and must start with a letter or digit. `genomes` and `pipeline_info` (in any case) are not allowed, because they are the pipeline's own output folders. Two ids must differ in more than case (`pairA` and `paira` are rejected), because on a case-insensitive file system, such as the macOS default, they would share one folder.
 - The genome name is the FASTA file name without `.fa`, `.fasta` or `.fna` (and `.gz`), as in v1.0.0. The output files of a pair are named `<target name>_<query name>.*`, and the 2bit and sizes files `<genome name>.2bit` and `.sizes`. Two different FASTA files with the same name (for example `/a/genome.fa` and `/b/genome.fa`), or with names that differ only in case (`genome.fa` and `Genome.fa`), are therefore rejected; rename one of them.
 - A FASTA file can appear in any number of rows, as target in one pair and as query in another. The pipeline makes its 2bit and sizes files once, and one LAST index per distinct target FASTA of the pairs that it aligns with LAST.
-- Lowercase (soft-masked) bases are kept in the 2bit files and are excluded from the initial LAST matches (`lastdb -c`), so soft-mask repeats before running the pipeline, as for v1.0.0. LASTZ reads the 2bit files and, like `lastdb -c`, excludes lowercase bases from its seeds but not from the extension of alignments; MUMmer4 `nucmer` ignores case, so soft-masking has no effect on its alignments (hard-mask repeats to exclude them).
+- Lowercase (soft-masked) bases are kept in the 2bit files and are excluded from the initial LAST matches (`lastdb -c`), so soft-mask repeats before running the pipeline, as for v1.0.0. LASTZ reads the 2bit files and, like `lastdb -c`, excludes lowercase bases from its seeds but not from the extension of alignments; MUMmer4 `nucmer` and `minimap2` ignore case, so soft-masking has no effect on their alignments (hard-mask repeats to exclude them; `minimap2` skips highly repetitive seeds on its own).
 - The sequence names are the first word of each FASTA header.
 - A genome can be aligned to itself (the same file as target and query). The pipeline then prints a warning, because the chains, nets, axt files and liftOver chains contain the trivial alignment of each sequence to itself (the diagonal). The pipeline does not remove it; UCSC self-alignments need extra steps that the pipeline does not do.
 
@@ -59,11 +59,12 @@ The matrices are in [`assets/matrices`](../assets/matrices) (`<preset>.lastal.ma
 
 Each pair is aligned with one aligner: the samplesheet column `aligner`, or `--aligner` (default `last`) for the pairs whose column is empty. The chaining, netting and liftOver steps are the same for every aligner, and use the preset's axtChain options and score scheme.
 
-| Aligner  | How it finds alignments                                                                                                                                                                         | Suited to                                                                      |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `last`   | Adaptive seeds from a suffix array of the target (`lastdb`): variable-length matches that occur at most a few times, so repeats are handled cheaply; gapped extension with the preset's matrix. | Close to distant genomes; the v1.0.0 alignment.                                |
-| `lastz`  | Spaced seeds (12 of 19 positions) that may contain transitions, ungapped then gapped extension with the preset's matrix, optional interpolation between alignments (`H=`).                      | Mid to distant genomes (human-mouse, human-chicken); the UCSC chain/net input. |
-| `mummer` | Exact matches of at least 20 bp that are unique in the target, clustered and extended by dynamic programming between them.                                                                      | Closely related genomes (roughly above 90% identity): strains, assemblies.     |
+| Aligner    | How it finds alignments                                                                                                                                                                         | Suited to                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `last`     | Adaptive seeds from a suffix array of the target (`lastdb`): variable-length matches that occur at most a few times, so repeats are handled cheaply; gapped extension with the preset's matrix. | Close to distant genomes; the v1.0.0 alignment.                                |
+| `lastz`    | Spaced seeds (12 of 19 positions) that may contain transitions, ungapped then gapped extension with the preset's matrix, optional interpolation between alignments (`H=`).                      | Mid to distant genomes (human-mouse, human-chicken); the UCSC chain/net input. |
+| `mummer`   | Exact matches of at least 20 bp that are unique in the target, clustered and extended by dynamic programming between them.                                                                      | Closely related genomes (roughly above 90% identity): strains, assemblies.     |
+| `minimap2` | Minimizers (sampled k-mers) of the target, chained and extended into base-level alignments; the assembly presets are tuned for about 0.1% (`asm5`), 1% (`asm10`) and 5% (`asm20`) divergence.   | Closely related genomes; the fastest aligner.                                  |
 
 **LAST** runs as in v1.0.0 (see [Presets](#presets)).
 
@@ -88,6 +89,20 @@ process {
 ```
 
 `nucmer` keeps a suffix array of the whole target in memory (about 16 bytes per target base on the yeast test pair); raise the memory of `MUMMER4_NUCMER` for large targets.
+
+**minimap2** runs `minimap2 -c --eqx` with the assembly preset of `--minimap2_preset` (`asm5`, `asm10` or `asm20`, default `asm20`; the same for every pair), with `cpus` threads, on the FASTA files. `-c` writes the base-level alignment of each hit as a CIGAR and `--eqx` marks matches and mismatches in it (`=` and `X`), so the pipeline converts the PAF file to PSL with exact match and mismatch counts, one record per PAF line, sorted by target and query position. `minimap2` writes the same PAF with any number of threads (checked on the yeast test pair with 1, 4 and 8). The pair's CNEr preset sets only the axtChain options and score scheme.
+
+The assembly presets report up to 50 secondary alignments, but only those that score at least 0.8 of the best alignment of the same query region (`-N 50 -p 0.8`). For a duplicated genome the second copy of a region can score lower than that and then is not reported, so the net cannot choose it. To keep more secondary alignments, lower `-p` in a custom config:
+
+```groovy
+process {
+    withName: '.*:PAIRWISE_ALIGN:MINIMAP2_ASM' {
+        ext.args = { "-x ${params.minimap2_preset} -p 0.5 -N 100" }
+    }
+}
+```
+
+`minimap2` holds the index of the whole target in memory (a few GB for a 1 Gb genome); it runs with the `process_high` resources.
 
 To compare aligners on the same genomes, give the pair once per aligner, with different ids (see the [README](../README.md#aligners)). The genomes are prepared once; each row writes to its own `<outdir>/<id>/`. The Nextflow trace (`pipeline_info/execution_trace_*.txt`) has the run time and memory of each alignment task.
 
