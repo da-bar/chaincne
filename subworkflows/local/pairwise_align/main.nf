@@ -1,6 +1,6 @@
 //
 // Align each query genome to its target genome and convert the alignments to PSL, with the pair's aligner:
-// LAST (the default), LASTZ or MUMmer4 (meta.aligner 'lastz' or 'mummer'). A pair with an alignment in the
+// LAST (the default), LASTZ, MUMmer4 or minimap2 (meta.aligner 'lastz', 'mummer' or 'minimap2'). A pair with an alignment in the
 // samplesheet (column alignment: MAF or PSL, optionally gzipped) is not aligned: its alignment is checked
 // against the pair's genomes, and a MAF is converted to PSL.
 //
@@ -11,6 +11,7 @@
 //            chunk of target sequences (a sequence of at least lastz_chunk_size bases, or consecutive smaller ones up
 //            to that size together); the chunks are joined back in target order, so the PSL does not depend on them.
 //   MUMmer4: nucmer, then delta to PSL (CONVERT_DELTA2PSL)
+//   minimap2: minimap2 -c --eqx with an assembly preset, then PAF to PSL (CONVERT_PAF2PSL)
 //
 
 include { LAST_LASTDB                      } from '../../../modules/nf-core/last/lastdb'
@@ -23,6 +24,8 @@ include { LASTZ                            } from '../../../modules/local/lastz'
 include { UCSC_LAVTOPSL                    } from '../../../modules/local/ucsc/lavtopsl'
 include { MUMMER4_NUCMER                   } from '../../../modules/local/mummer4/nucmer'
 include { CONVERT_DELTA2PSL                } from '../../../modules/local/convert/delta2psl'
+include { MINIMAP2_ASM                     } from '../../../modules/local/minimap2/asm'
+include { CONVERT_PAF2PSL                  } from '../../../modules/local/convert/paf2psl'
 include { CHECK_ALIGNMENT                  } from '../../../modules/local/check/alignment'
 
 workflow PAIRWISE_ALIGN {
@@ -42,13 +45,14 @@ workflow PAIRWISE_ALIGN {
 
     //
     // Pairs with an alignment input are not aligned. The other pairs go to their aligner (meta.aligner is only
-    // set for LASTZ and MUMmer4, so that the meta map of a LAST pair is as before).
+    // set for LASTZ, MUMmer4 and minimap2, so that the meta map of a LAST pair is as before).
     //
     def ch_input = ch_samplesheet
         .branch { meta, _target, _query, _alignment ->
             alignment: meta.alignment_format != null
             lastz: meta.aligner == 'lastz'
             mummer: meta.aligner == 'mummer'
+            minimap2: meta.aligner == 'minimap2'
             lastal: true
         }
     def ch_pairs = ch_input.lastal
@@ -171,6 +175,14 @@ workflow PAIRWISE_ALIGN {
     CONVERT_DELTA2PSL ( MUMMER4_NUCMER.out.delta )
 
     //
+    // minimap2 on the FASTA files (assembly preset, base-level CIGAR), then PAF to PSL
+    //
+    MINIMAP2_ASM (
+        ch_input.minimap2.map { meta, target, query, _alignment -> [ meta, target, query ] }
+    )
+    CONVERT_PAF2PSL ( MINIMAP2_ASM.out.paf )
+
+    //
     // Alignment inputs: check that their target and query sequences are those of the pair's genomes
     // (names and lengths), so that a wrong genome or swapped target and query stop the pipeline here
     //
@@ -200,8 +212,9 @@ workflow PAIRWISE_ALIGN {
     maf   = ch_maf                                  // channel: [ val(meta), path(maf.gz) ], pairs aligned with LAST
     stats = ch_stats                                // channel: [ val(meta), path(tsv) ], pairs aligned with LAST
     delta = MUMMER4_NUCMER.out.delta                // channel: [ val(meta), path(delta.gz) ], pairs aligned with MUMmer4
+    paf   = MINIMAP2_ASM.out.paf                    // channel: [ val(meta), path(paf.gz) ], pairs aligned with minimap2
     psl   = LAST_MAFCONVERT.out.alignment           // channel: [ val(meta), path(psl) ], every pair
-        .mix(ch_checked.psl, UCSC_LAVTOPSL.out.psl, CONVERT_DELTA2PSL.out.psl)
+        .mix(ch_checked.psl, UCSC_LAVTOPSL.out.psl, CONVERT_DELTA2PSL.out.psl, CONVERT_PAF2PSL.out.psl)
 }
 
 //

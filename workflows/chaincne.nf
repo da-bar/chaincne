@@ -22,7 +22,7 @@ workflow CHAINCNE {
     take:
     ch_samplesheet // channel: [ val(meta), path(target_fasta), path(query_fasta), path(alignment) ], meta = [ id, preset, target_name, query_name ]
                    //          alignment = [] unless the samplesheet gives one; then meta also has alignment_format ('maf' or 'psl')
-                   //          meta.aligner = 'lastz' or 'mummer' for a pair aligned with LASTZ or MUMmer4 (absent for LAST)
+                   //          meta.aligner = 'lastz', 'mummer' or 'minimap2' for a pair aligned with LASTZ, MUMmer4 or minimap2 (absent for LAST)
     outdir         //  string: output directory
     liftover       // boolean: make liftOver chains
     lastal_chunks  // integer: number of query chunks aligned in parallel (1 = one lastal per pair)
@@ -54,7 +54,7 @@ workflow CHAINCNE {
     )
 
     //
-    // SUBWORKFLOW: alignment of the query to the target with the pair's aligner (LAST, LASTZ or MUMmer4) and
+    // SUBWORKFLOW: alignment of the query to the target with the pair's aligner (LAST, LASTZ, MUMmer4 or minimap2) and
     // conversion to PSL; or the pair's alignment input, checked against the pair's genomes and converted to PSL.
     // LASTZ uses the preset's axtChain matrix, as CNEr lastz() does.
     //

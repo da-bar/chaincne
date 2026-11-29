@@ -90,7 +90,7 @@ workflow PIPELINE_INITIALISATION {
 
     // One row per genome pair: [ meta, target_fasta, query_fasta, alignment ] with
     // meta = [ id, preset, target_name, query_name ], plus alignment_format ('maf' or 'psl') for a pair
-    // with an alignment input, or aligner ('lastz' or 'mummer') for a pair aligned with LASTZ or MUMmer4;
+    // with an alignment input, or aligner ('lastz', 'mummer' or 'minimap2') for a pair aligned with LASTZ, MUMmer4 or minimap2;
     // alignment = [] for a pair that the pipeline aligns
     def pairs = samplesheetToList(input, "${projectDir}/assets/schema_input.json")
         .collect { row -> createPairMeta(row, preset, aligner) }
@@ -161,7 +161,7 @@ def genomeName(fasta) {
 
 //
 // Build the pair meta map from a samplesheet row. Only a pair with an alignment input gets the key
-// alignment_format, and only a pair aligned with LASTZ or MUMmer4 the key aligner, so that the meta map
+// alignment_format, and only a pair aligned with LASTZ, MUMmer4 or minimap2 the key aligner, so that the meta map
 // (and hence the task hashes) of a LAST pair is as before.
 //
 def createPairMeta(row, default_preset, default_aligner) {
@@ -229,7 +229,7 @@ def toolCitationText() {
     def citation_text = [
             "Tools used in the workflow included:",
             "LAST (Kiełbasa et al. 2011),",
-            "LASTZ (Harris 2007) or MUMmer4 (Marçais et al. 2018) for pairs aligned with them,",
+            "LASTZ (Harris 2007), MUMmer4 (Marçais et al. 2018) or minimap2 (Li 2018) for pairs aligned with them,",
             "the UCSC kent utilities for chains and nets (Kent et al. 2003)",
             "with the alignment presets of CNEr (Tan et al. 2019)",
             "."
@@ -243,6 +243,7 @@ def toolBibliographyText() {
             "<li>Kiełbasa SM, Wan R, Sato K, Horton P, Frith MC (2011). Adaptive seeds tame genomic sequence comparison. Genome Research, 21(3), 487-493. doi: 10.1101/gr.113985.110</li>",
             "<li>Harris RS (2007). Improved pairwise alignment of genomic DNA. PhD thesis, The Pennsylvania State University.</li>",
             "<li>Marçais G, Delcher AL, Phillippy AM, Coston R, Salzberg SL, Zimin A (2018). MUMmer4: A fast and versatile genome alignment system. PLoS Computational Biology, 14(1), e1005944. doi: 10.1371/journal.pcbi.1005944</li>",
+            "<li>Li H (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics, 34(18), 3094-3100. doi: 10.1093/bioinformatics/bty191</li>",
             "<li>Kent WJ, Baertsch R, Hinrichs A, Miller W, Haussler D (2003). Evolution's cauldron: duplication, deletion, and rearrangement in the mouse and human genomes. Proceedings of the National Academy of Sciences, 100(20), 11484-11489. doi: 10.1073/pnas.1932072100</li>",
             "<li>Tan G, Polychronopoulos D, Lenhard B (2019). CNEr: A toolkit for exploring extreme noncoding conservation. PLoS Computational Biology, 15(8), e1006940. doi: 10.1371/journal.pcbi.1006940</li>",
         ].join(' ').trim()

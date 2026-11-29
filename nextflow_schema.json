@@ -55,10 +55,18 @@
                 "aligner": {
                     "type": "string",
                     "default": "last",
-                    "enum": ["last", "lastz", "mummer"],
+                    "enum": ["last", "lastz", "mummer", "minimap2"],
                     "description": "Default aligner for pairs whose samplesheet `aligner` column is empty.",
-                    "help_text": "`last` (lastdb -c, lastal, maf-convert psl; the v1.0.0 alignment), `lastz` (one lastz run per pair of target and query sequences with the CNEr lastz() options and matrix of the preset, then lavToPsl) or `mummer` (MUMmer4 nucmer with its default options for every preset, then delta to PSL). The chaining and netting are the same for every aligner. A pair with an `alignment` input is not aligned, whatever this parameter.",
+                    "help_text": "`last` (lastdb -c, lastal, maf-convert psl; the v1.0.0 alignment), `lastz` (one lastz run per pair of target and query sequences with the CNEr lastz() options and matrix of the preset, then lavToPsl) `mummer` (MUMmer4 nucmer with its default options for every preset, then delta to PSL) or `minimap2` (minimap2 with the assembly preset of `--minimap2_preset`, then PAF to PSL). The chaining and netting are the same for every aligner. A pair with an `alignment` input is not aligned, whatever this parameter.",
                     "fa_icon": "fas fa-align-left"
+                },
+                "minimap2_preset": {
+                    "type": "string",
+                    "default": "asm20",
+                    "enum": ["asm5", "asm10", "asm20"],
+                    "description": "minimap2 assembly preset for pairs aligned with minimap2.",
+                    "help_text": "minimap2's assembly-to-reference presets: `asm5` for about 0.1% sequence divergence, `asm10` for about 1% and `asm20` (default) for about 5%. They set minimap2's seeding and scoring; the pair's CNEr preset (`near`, `medium` or `far`) still sets the axtChain options and score scheme. The presets keep up to 50 secondary alignments that score at least 0.8 of the best one; for duplicated genomes see the usage docs.",
+                    "fa_icon": "fas fa-sliders-h"
                 },
                 "lastz_chunk_size": {
                     "type": "integer",

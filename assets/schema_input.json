@@ -35,8 +35,8 @@
             },
             "aligner": {
                 "type": "string",
-                "enum": ["last", "lastz", "mummer"],
-                "errorMessage": "Aligner must be one of 'last', 'lastz' or 'mummer', or left empty to use --aligner",
+                "enum": ["last", "lastz", "mummer", "minimap2"],
+                "errorMessage": "Aligner must be one of 'last', 'lastz', 'mummer' or 'minimap2', or left empty to use --aligner",
                 "meta": ["aligner"]
             },
             "alignment": {
