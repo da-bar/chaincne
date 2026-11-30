@@ -270,5 +270,89 @@
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
         }
+    },
+    "alignment input - nf-core/pairgenomealign --m2m MAF - yeast_small": {
+        "content": [
+            {
+                "CHECK_ALIGNMENT": {
+                    "gawk": "5.3.1"
+                },
+                "LAST_MAFCONVERT": {
+                    "last": 1652
+                },
+                "UCSC_AXTCHAIN": {
+                    "ucsc": 482
+                },
+                "UCSC_AXTSORT": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINMERGESORT": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINNET": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINPRENET": {
+                    "ucsc": 482
+                },
+                "UCSC_CHAINSTITCHID": {
+                    "ucsc": 482
+                },
+                "UCSC_FATOTWOBIT": {
+                    "ucsc": 482
+                },
+                "UCSC_NETCHAINSUBSET": {
+                    "ucsc": 482
+                },
+                "UCSC_NETSYNTENIC": {
+                    "ucsc": 482
+                },
+                "UCSC_NETTOAXT": {
+                    "ucsc": 482
+                },
+                "UCSC_TWOBITINFO": {
+                    "ucsc": 482
+                },
+                "Workflow": {
+                    "da-bar/chaincne": "v2.0.0dev"
+                }
+            },
+            [
+                "genomes",
+                "genomes/scer_small.2bit",
+                "genomes/scer_small.sizes",
+                "genomes/seub_small.2bit",
+                "genomes/seub_small.sizes",
+                "pipeline_info",
+                "pipeline_info/chaincne_software_versions.yml",
+                "scer_seub_pga",
+                "scer_seub_pga/alignment",
+                "scer_seub_pga/alignment/scer_small_seub_small.psl.gz",
+                "scer_seub_pga/axt",
+                "scer_seub_pga/axt/scer_small_seub_small.net.axt.gz",
+                "scer_seub_pga/chains",
+                "scer_seub_pga/chains/scer_small_seub_small.all.chain.gz",
+                "scer_seub_pga/chains/scer_small_seub_small.all.pre.chain.gz",
+                "scer_seub_pga/chains/scer_small_seub_small.chain.gz",
+                "scer_seub_pga/liftover",
+                "scer_seub_pga/liftover/scer_smallToSeub_small.over.chain.gz",
+                "scer_seub_pga/nets",
+                "scer_seub_pga/nets/scer_small_seub_small.noClass.net.gz",
+                "scer_seub_pga/nets/scer_small_seub_small.query.net.gz",
+                "scer_seub_pga/nets/scer_small_seub_small.target.net.gz"
+            ],
+            [
+                "scer_small.2bit:md5,5ba8d3df48e1825947760f9f7119e69d",
+                "scer_small.sizes:md5,90acd33e72cd4ce059a3b7f04cc75b58",
+                "seub_small.2bit:md5,07aad47629b630c27a5fef09f221931e",
+                "seub_small.sizes:md5,1b182cfd4b3986e0a5ca2d2aa00a05d4",
+                "scer_small_seub_small.psl.gz:md5,9a5243ebe84320e27ef7e6d339e1a64f"
+            ]
+        ],
+        "timestamp": "2026-11-29T09:56:57.494291",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

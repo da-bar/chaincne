@@ -230,6 +230,65 @@ nextflow_pipeline {
         }
     }
 
+    test("alignment input - nf-core/pairgenomealign --m2m MAF - yeast_small") {
+
+        // tests/data/yeast_small/pairgenomealign/scer_small___seub_small.m2m.maf.gz is the many-to-many MAF that
+        // nf-core/pairgenomealign 3.0.5 (LAST 1652) makes for the same pair (target scer_small, query seub_small)
+        // with its defaults (tantan masking, RY4 seed, both strands, last-train, lastal -C2 -D1e9) and --m2m:
+        // 240 alignments, 65 of them with the target on the - strand. The pair is checked, converted to PSL and
+        // chained and netted with the near preset. pairgenomealign trains its own scores, so its alignments, and
+        // hence the chains, differ from the v1.0.0 fixtures: the test checks the PSL (in the snapshot) and that
+        // the chains, nets, axt and liftOver chains are made.
+
+        when {
+            def samplesheet = new File("${launchDir}/samplesheet_pairgenomealign.csv")
+            samplesheet.text = [
+                'id,target,query,preset,alignment',
+                "scer_seub_pga,${projectDir}/tests/data/yeast_small/scer_small.fa,${projectDir}/tests/data/yeast_small/seub_small.fa,near,${projectDir}/tests/data/yeast_small/pairgenomealign/scer_small___seub_small.m2m.maf.gz",
+            ].join('\n') + '\n'
+            params {
+                input  = samplesheet.toString()
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            def pair = "${params.outdir}/scer_seub_pga"
+            def stem = 'scer_small_seub_small'
+            def gunzip_lines = { f ->
+                new java.util.zip.GZIPInputStream(new FileInputStream(f.toString())).withCloseable { gz -> gz.getText('UTF-8').readLines() }
+            }
+            def tasks = workflow.trace.tasks().collect { task -> task.name }
+            def psl = gunzip_lines("${pair}/alignment/${stem}.psl.gz").collect { line -> line.split('\t', -1) }
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assert workflow.success
+            assertAll(
+                // No LAST index or lastal; the MAF is checked and converted to PSL
+                { assert !tasks.any { name -> name.contains(':LAST_LASTDB') || name.contains(':LAST_LASTAL') } },
+                { assert tasks.count { name -> name.contains(':CHECK_ALIGNMENT') } == 1 },
+                { assert tasks.count { name -> name.contains(':LAST_MAFCONVERT') } == 1 },
+                { assert new File("${pair}/alignment").list().sort() == [ "${stem}.psl.gz" ] },
+                // One PSL record per MAF alignment, target scer_small (column 14) and query seub_small (column 10)
+                { assert psl.size() == 240 },
+                { assert psl.every { f -> f.size() == 21 && f[13] in [ 'BK006935.2', 'BK006936.2' ] && f[9] in [ 'CM003582.1', 'CM003583.1', 'CM003584.1' ] } },
+                // Chains, nets, axt and liftOver chains are made and not empty
+                { assert gunzip_lines("${pair}/chains/${stem}.all.chain.gz").any { line -> line.startsWith('chain ') } },
+                { assert gunzip_lines("${pair}/nets/${stem}.noClass.net.gz").any { line -> line.startsWith('net ') } },
+                { assert gunzip_lines("${pair}/axt/${stem}.net.axt.gz").any { line -> line.trim() } },
+                { assert gunzip_lines("${pair}/liftover/scer_smallToSeub_small.over.chain.gz").any { line -> line.startsWith('chain ') } },
+                { assert snapshot(
+                    // pipeline versions.yml file from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/chaincne_software_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_path,
+                    // All files with stable contents that do not depend on the platform (the PSL among them)
+                    PlatformReferences.platformIndependent(stable_content)
+                ).match() }
+            )
+        }
+    }
+
     test("alignment input - target and query swapped - fails") {
 
         // small.maf.gz has scer_small as its target; the samplesheet has the genomes the other way round

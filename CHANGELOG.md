@@ -9,6 +9,7 @@ Rewrite of v1.0.0 (commit `0280044`) on the [nf-core](https://nf-co.re/) templat
 
 ### `Added`
 
+- A pipeline test on a real nf-core/pairgenomealign 3.0.5 `--m2m` MAF of the yeast test pair (`tests/data/yeast_small/pairgenomealign/`): checked, converted to PSL (240 records), chained, netted and lifted over.
 - The pipeline is named `chaincne` (formerly `wgpa`); its GitHub repository is [da-bar/chaincne](https://github.com/da-bar/chaincne) (formerly `da-bar/wgpa`). v1.0.0 stays at [da-bar/whole_genome_pairwise_alignment](https://github.com/da-bar/whole_genome_pairwise_alignment).
 - Samplesheet input (`--input`): any number of genome pairs, columns `id`, `target`, `query` and optional `preset`.
 - All three CNEr presets (`near`, `medium`, `far`), per pair or with `--preset` (default `near`), with their scoring matrices in `assets/matrices`.
